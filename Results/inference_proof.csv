@@ -1,0 +1,5 @@
+query,rows_on_asserted_graph_only,rows_after_reasoning
+q09_inference_high_altitude,0,23
+q10_inference_permit,0,5
+q11_planner_8days_july,0,2
+q12_hunza_class,0,5

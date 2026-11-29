@@ -1,0 +1,848 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tg: <http://trailguard.pk/ontology#> .
+@prefix tgd: <http://trailguard.pk/resource/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+tgd:Around_Nanga_Parbat_Trek a tg:Trek ;
+    rdfs:label "Around Nanga Parbat (Mazeno La) Trek" ;
+    tg:durationDays 14 ;
+    tg:endsAt tgd:Tato ;
+    tg:fieldsToVerify "altitude;days;season;end_village" ;
+    tg:hasDifficulty tgd:Very_Hard ;
+    tg:hasHighestPoint tgd:MazenoLa ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 5399 ;
+    tg:passesNearPeak tgd:NangaParbat,
+        tgd:RakhiotPeak ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S5" ;
+    tg:startsFrom tgd:Astore_Town ;
+    tg:traversesRange tgd:Himalaya .
+
+tgd:Batura_Glacier_Trek a tg:Trek ;
+    rdfs:label "Batura Glacier Trek" ;
+    tg:durationDays 16 ;
+    tg:endsAt tgd:Passu ;
+    tg:fieldsToVerify "season;peaks" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4733 ;
+    tg:passesNearPeak tgd:BaturaSar,
+        tgd:PassuSar,
+        tgd:Shispare ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S9" ;
+    tg:startsFrom tgd:Gulmit ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Boesam_Pir_and_Chapchingal_Pass_Trek a tg:Trek ;
+    rdfs:label "Boesam Pir and Chapchingal Pass Trek" ;
+    tg:durationDays 12 ;
+    tg:fieldsToVerify "season;difficulty" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:BoesamPirPass ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 4902 ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S2" ;
+    tg:startsFrom tgd:Shimshal ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Borith_Lake_Hike a tg:Trek ;
+    rdfs:label "Borith Lake Hike" ;
+    tg:durationDays 1 ;
+    tg:endsAt tgd:Gulmit ;
+    tg:fieldsToVerify "altitude;days;season;zone" ;
+    tg:hasDifficulty tgd:Easy ;
+    tg:hasHighestPoint tgd:BorithLake ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 2600 ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 4 ;
+    tg:sourceKeys "S1" ;
+    tg:startsFrom tgd:Gulmit ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:ClosedZone a tg:PermitZone ;
+    rdfs:label "Closed zone" .
+
+tgd:Dadarali_Pass_Trek a tg:Trek ;
+    rdfs:label "Dadarali Pass Trek" ;
+    tg:durationDays 11 ;
+    tg:fieldsToVerify "season" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:DadaraliPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4890 ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S2" ;
+    tg:startsFrom tgd:Phander ;
+    tg:traversesRange tgd:HinduKush .
+
+tgd:Daintar_Pass_Trek a tg:Trek ;
+    rdfs:label "Daintar Pass Trek" ;
+    tg:durationDays 10 ;
+    tg:fieldsToVerify "altitude (3690/4500/5000 conflict);days;range" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:DaintarPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4500 ;
+    tg:passesNearPeak tgd:SnowDome ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S2;S9" ;
+    tg:startsFrom tgd:Naltar ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Darkot_Pass_Trek a tg:Trek ;
+    rdfs:label "Darkot Pass Trek" ;
+    tg:durationDays 9 ;
+    tg:fieldsToVerify "days;season" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:DarkotPass ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 4575 ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S12" ;
+    tg:startsFrom tgd:Darkot ;
+    tg:traversesRange tgd:HinduKush .
+
+tgd:Deosai_Plains_Crossing a tg:Trek ;
+    rdfs:label "Deosai Plains Crossing" ;
+    tg:durationDays 5 ;
+    tg:endsAt tgd:SkarduTown ;
+    tg:fieldsToVerify "altitude;days;season" ;
+    tg:hasDifficulty tgd:Moderate ;
+    tg:hasHighestPoint tgd:DeosaiPlains ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4114 ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1" ;
+    tg:startsFrom tgd:Chillim ;
+    tg:traversesRange tgd:Himalaya .
+
+tgd:Fairy_Meadows_and_Nanga_Parbat_Base_Camp_Trek a tg:Trek ;
+    rdfs:label "Fairy Meadows and Nanga Parbat Base Camp Trek" ;
+    tg:durationDays 3 ;
+    tg:endsAt tgd:Tato ;
+    tg:fieldsToVerify "altitude;season" ;
+    tg:hasDifficulty tgd:Moderate ;
+    tg:hasHighestPoint tgd:BeyalCamp ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 3700 ;
+    tg:passesNearPeak tgd:NangaParbat ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 5 ;
+    tg:sourceKeys "S1;S5;S8" ;
+    tg:startsFrom tgd:Tato ;
+    tg:traversesRange tgd:Himalaya .
+
+tgd:Haramosh_La_and_Spantik_Base_Camp_Trek a tg:Trek ;
+    rdfs:label "Haramosh La and Spantik Base Camp Trek" ;
+    tg:durationDays 18 ;
+    tg:fieldsToVerify "season;peaks" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4997 ;
+    tg:passesNearPeak tgd:Haramosh,
+        tgd:Spantik ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S9" ;
+    tg:startsFrom tgd:Sassi ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Hayal_Pass_Trek a tg:Trek ;
+    rdfs:label "Hayal Pass Trek" ;
+    tg:durationDays 10 ;
+    tg:fieldsToVerify "zone;season;difficulty" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:HayalPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4700 ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S2" ;
+    tg:startsFrom tgd:Naltar ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:K2_Base_Camp_Trek a tg:Trek ;
+    rdfs:label "K2 Base Camp Trek" ;
+    tg:durationDays 14 ;
+    tg:endsAt tgd:Askole ;
+    tg:fieldsToVerify "zone;season" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:K2BaseCamp ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 5120 ;
+    tg:passesNearPeak tgd:BroadPeak,
+        tgd:Chogolisa,
+        tgd:GasherbrumI,
+        tgd:GasherbrumII,
+        tgd:GreatTrangoTower,
+        tgd:K2,
+        tgd:Masherbrum,
+        tgd:MitrePeak,
+        tgd:MuztaghTower,
+        tgd:PaijuPeak ;
+    tg:seasonEndMonth 8 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S4;S5" ;
+    tg:startsFrom tgd:Askole ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:K2_Base_Camp_and_Gondogoro_La_Trek a tg:Trek ;
+    rdfs:label "K2 Base Camp and Gondogoro La Trek" ;
+    tg:durationDays 16 ;
+    tg:endsAt tgd:Hushe ;
+    tg:fieldsToVerify "zone;season" ;
+    tg:hasDifficulty tgd:Very_Hard ;
+    tg:hasHighestPoint tgd:GondogoroLa ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 5585 ;
+    tg:passesNearPeak tgd:BroadPeak,
+        tgd:GasherbrumI,
+        tgd:GasherbrumII,
+        tgd:K2,
+        tgd:LailaPeak,
+        tgd:Masherbrum,
+        tgd:MitrePeak,
+        tgd:PaijuPeak ;
+    tg:seasonEndMonth 8 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S4;S5;S6" ;
+    tg:startsFrom tgd:Askole ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Karumber_Pass_Trek a tg:Trek ;
+    rdfs:label "Karumber Pass Trek" ;
+    tg:durationDays 20 ;
+    tg:fieldsToVerify "altitude (4343 vs 4600 across guides);days;zone;season;start_village" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:KarumberPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4343 ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S2;S9;S16" ;
+    tg:startsFrom tgd:Ishkoman ;
+    tg:traversesRange tgd:HinduKush .
+
+tgd:Masherbrum_La_Pass_Trek a tg:Trek ;
+    rdfs:label "Masherbrum La Pass Trek" ;
+    tg:durationDays 22 ;
+    tg:endsAt tgd:Hushe ;
+    tg:fieldsToVerify "zone;days;season;peaks" ;
+    tg:hasDifficulty tgd:Very_Hard ;
+    tg:hasHighestPoint tgd:MasherbrumLaPass ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 5325 ;
+    tg:passesNearPeak tgd:LailaPeak,
+        tgd:Masherbrum ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S7" ;
+    tg:startsFrom tgd:Hushe ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Naltar_Pass_Trek a tg:Trek ;
+    rdfs:label "Naltar Pass Trek" ;
+    tg:durationDays 11 ;
+    tg:fieldsToVerify "season;range" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:NaltarPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4600 ;
+    tg:passesNearPeak tgd:Rakaposhi ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S2;S11" ;
+    tg:startsFrom tgd:Naltar ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:North_Diran_Col_Trek a tg:Trek ;
+    rdfs:label "North Diran Col Trek" ;
+    tg:durationDays 15 ;
+    tg:fieldsToVerify "start_village;zone;season;peaks" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:NorthDiranCol ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 5020 ;
+    tg:passesNearPeak tgd:Diran,
+        tgd:Rakaposhi ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S7" ;
+    tg:startsFrom tgd:Minapin ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Phargam_An_Trek a tg:Trek ;
+    rdfs:label "Phargam An Trek" ;
+    tg:durationDays 12 ;
+    tg:fieldsToVerify "season;days" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:PhargamAn ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4975 ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S13" ;
+    tg:startsFrom tgd:Madaklasht ;
+    tg:traversesRange tgd:HinduKush .
+
+tgd:Rakaposhi_Base_Camp_Trek a tg:Trek ;
+    rdfs:label "Rakaposhi Base Camp Trek" ;
+    tg:durationDays 4 ;
+    tg:endsAt tgd:Minapin ;
+    tg:fieldsToVerify "season" ;
+    tg:hasDifficulty tgd:Moderate ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4000 ;
+    tg:passesNearPeak tgd:Diran,
+        tgd:Rakaposhi ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 5 ;
+    tg:sourceKeys "S1;S5" ;
+    tg:startsFrom tgd:Minapin ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Rush_Lake_and_Barpu_Glacier_Trek a tg:Trek ;
+    rdfs:label "Rush Lake and Barpu Glacier Trek" ;
+    tg:durationDays 8 ;
+    tg:endsAt tgd:Hopar ;
+    tg:fieldsToVerify "altitude;days;season;peaks" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:RushLake ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4694 ;
+    tg:passesNearPeak tgd:Malubiting,
+        tgd:RushPeak,
+        tgd:Spantik ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1" ;
+    tg:startsFrom tgd:Hopar ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Shimshal_Pass_Trek a tg:Trek ;
+    rdfs:label "Shimshal Pass Trek" ;
+    tg:durationDays 15 ;
+    tg:endsAt tgd:Shimshal ;
+    tg:fieldsToVerify "season" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:ShimshalPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4735 ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S3;S10" ;
+    tg:startsFrom tgd:Shimshal ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Snow_Lake_and_Hispar_La_Trek a tg:Trek ;
+    rdfs:label "Snow Lake and Hispar La Trek" ;
+    tg:durationDays 13 ;
+    tg:endsAt tgd:Hispar ;
+    tg:fieldsToVerify "season;peaks" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:HisparLa ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 5151 ;
+    tg:passesNearPeak tgd:BainthaBrakk,
+        tgd:DistaghilSar,
+        tgd:LatokI ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S5;S6" ;
+    tg:startsFrom tgd:Askole ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Tirich_Mir_Base_Camp_Trek a tg:Trek ;
+    rdfs:label "Tirich Mir Base Camp Trek" ;
+    tg:durationDays 10 ;
+    tg:endsAt tgd:Shagrom ;
+    tg:fieldsToVerify "altitude (4500-4724 across guides)" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:BabuCamp ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 4724 ;
+    tg:passesNearPeak tgd:IstorONal,
+        tgd:Noshaq,
+        tgd:TirichMir ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 5 ;
+    tg:sourceKeys "S1;S13;S14" ;
+    tg:startsFrom tgd:Uthool ;
+    tg:traversesRange tgd:HinduKush .
+
+tgd:Ultar_Meadows_Trek a tg:Trek ;
+    rdfs:label "Ultar Meadows Trek" ;
+    tg:durationDays 2 ;
+    tg:endsAt tgd:Karimabad ;
+    tg:fieldsToVerify "days;season;peaks;zone" ;
+    tg:hasDifficulty tgd:Moderate ;
+    tg:hasHighestPoint tgd:UltarMeadows ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 3270 ;
+    tg:passesNearPeak tgd:LadyFinger,
+        tgd:Rakaposhi,
+        tgd:UltarSar ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 5 ;
+    tg:sourceKeys "S17" ;
+    tg:startsFrom tgd:Karimabad ;
+    tg:traversesRange tgd:Karakoram .
+
+tgd:Zani_Pass_Trek a tg:Trek ;
+    rdfs:label "Zani Pass Trek" ;
+    tg:durationDays 5 ;
+    tg:endsAt tgd:Shagrom ;
+    tg:fieldsToVerify "days;season" ;
+    tg:hasDifficulty tgd:Moderate ;
+    tg:hasHighestPoint tgd:ZaniPass ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 3840 ;
+    tg:passesNearPeak tgd:TirichMir ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 5 ;
+    tg:sourceKeys "S1;S13" ;
+    tg:startsFrom tgd:Uthool ;
+    tg:traversesRange tgd:HinduKush .
+
+tgd:Astore_Town a tg:Village ;
+    rdfs:label "Astore" ;
+    tg:locatedIn tgd:Astore .
+
+tgd:BabuCamp a tg:Campsite ;
+    rdfs:label "Babu Camp (Tirich Mir Base Camp)" ;
+    tg:elevation 4724 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:BainthaBrakk a tg:Peak ;
+    rdfs:label "Baintha Brakk (The Ogre)" ;
+    tg:elevation 7285 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:BaturaSar a tg:Peak ;
+    rdfs:label "Batura Sar" ;
+    tg:elevation 7795 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:BeyalCamp a tg:Campsite ;
+    rdfs:label "Beyal Camp" ;
+    tg:elevation 3700 ;
+    tg:inRange tgd:Himalaya .
+
+tgd:BoesamPirPass a tg:Pass ;
+    rdfs:label "Boesam Pir Pass" ;
+    tg:elevation 4902 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:BorithLake a tg:Lake ;
+    rdfs:label "Borith Lake" ;
+    tg:elevation 2600 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Chillim a tg:Village ;
+    rdfs:label "Chillim" ;
+    tg:locatedIn tgd:Astore .
+
+tgd:Chogolisa a tg:Peak ;
+    rdfs:label "Chogolisa" ;
+    tg:elevation 7665 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:DadaraliPass a tg:Pass ;
+    rdfs:label "Dadarali Pass" ;
+    tg:elevation 4890 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:DaintarPass a tg:Pass ;
+    rdfs:label "Daintar Pass" ;
+    tg:elevation 4500 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Darkot a tg:Village ;
+    rdfs:label "Darkot" ;
+    tg:locatedIn tgd:Ghizer .
+
+tgd:DarkotPass a tg:Pass ;
+    rdfs:label "Darkot Pass" ;
+    tg:elevation 4575 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:DeosaiPlains a tg:Plateau ;
+    rdfs:label "Deosai Plains" ;
+    tg:elevation 4114 ;
+    tg:inRange tgd:Himalaya .
+
+tgd:Diamer a tg:District ;
+    rdfs:label "Diamer" ;
+    tg:locatedIn tgd:GilgitBaltistan .
+
+tgd:DistaghilSar a tg:Peak ;
+    rdfs:label "Distaghil Sar" ;
+    tg:elevation 7885 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Easy a tg:DifficultyLevel ;
+    rdfs:label "Easy" ;
+    tg:difficultyRank 1 .
+
+tgd:Ghanche a tg:District ;
+    rdfs:label "Ghanche" ;
+    tg:locatedIn tgd:GilgitBaltistan .
+
+tgd:GondogoroLa a tg:Pass ;
+    rdfs:label "Gondogoro La" ;
+    tg:elevation 5585 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:GreatTrangoTower a tg:Peak ;
+    rdfs:label "Great Trango Tower" ;
+    tg:elevation 6286 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Haramosh a tg:Peak ;
+    rdfs:label "Haramosh" ;
+    tg:elevation 7409 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:HayalPass a tg:Pass ;
+    rdfs:label "Hayal Pass" ;
+    tg:elevation 4700 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Hispar a tg:Village ;
+    rdfs:label "Hispar" ;
+    tg:locatedIn tgd:Nagar .
+
+tgd:HisparLa a tg:Pass ;
+    rdfs:label "Hispar La" ;
+    tg:elevation 5151 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Ishkoman a tg:Village ;
+    rdfs:label "Ishkoman" ;
+    tg:locatedIn tgd:Ghizer .
+
+tgd:IstorONal a tg:Peak ;
+    rdfs:label "Istor-o-Nal" ;
+    tg:elevation 7403 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:K2BaseCamp a tg:Campsite ;
+    rdfs:label "K2 Base Camp" ;
+    tg:elevation 5120 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:KarumberPass a tg:Pass ;
+    rdfs:label "Karumber Pass" ;
+    tg:elevation 4343 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:KhyberPakhtunkhwa a tg:Region ;
+    rdfs:label "Khyber Pakhtunkhwa" ;
+    tg:locatedIn tgd:Pakistan .
+
+tgd:LadyFinger a tg:Peak ;
+    rdfs:label "Bublimating (Lady Finger)" ;
+    tg:elevation 6000 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:LatokI a tg:Peak ;
+    rdfs:label "Latok I" ;
+    tg:elevation 7145 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Madaklasht a tg:Village ;
+    rdfs:label "Madaklasht" ;
+    tg:locatedIn tgd:Chitral .
+
+tgd:Malubiting a tg:Peak ;
+    rdfs:label "Malubiting" ;
+    tg:elevation 7458 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:MasherbrumLaPass a tg:Pass ;
+    rdfs:label "Masherbrum La" ;
+    tg:elevation 5325 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:MazenoLa a tg:Pass ;
+    rdfs:label "Mazeno La" ;
+    tg:elevation 5399 ;
+    tg:inRange tgd:Himalaya .
+
+tgd:MuztaghTower a tg:Peak ;
+    rdfs:label "Muztagh Tower" ;
+    tg:elevation 7276 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:NaltarPass a tg:Pass ;
+    rdfs:label "Naltar Pass" ;
+    tg:elevation 4600 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:NorthDiranCol a tg:Pass ;
+    rdfs:label "North Diran Col" ;
+    tg:elevation 5020 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Noshaq a tg:Peak ;
+    rdfs:label "Noshaq" ;
+    tg:elevation 7492 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:Passu a tg:Village ;
+    rdfs:label "Passu" ;
+    tg:locatedIn tgd:Hunza .
+
+tgd:PassuSar a tg:Peak ;
+    rdfs:label "Passu Sar" ;
+    tg:elevation 7476 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Phander a tg:Village ;
+    rdfs:label "Phander" ;
+    tg:locatedIn tgd:Ghizer .
+
+tgd:PhargamAn a tg:Pass ;
+    rdfs:label "Phargam An" ;
+    tg:elevation 4975 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:RakhiotPeak a tg:Peak ;
+    rdfs:label "Rakhiot Peak" ;
+    tg:elevation 7070 ;
+    tg:inRange tgd:Himalaya .
+
+tgd:RushLake a tg:Lake ;
+    rdfs:label "Rush Lake" ;
+    tg:elevation 4694 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:RushPeak a tg:Peak ;
+    rdfs:label "Rush Peak" ;
+    tg:elevation 5098 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Sassi a tg:Village ;
+    rdfs:label "Sassi" ;
+    tg:locatedIn tgd:Gilgit .
+
+tgd:Shigar a tg:District ;
+    rdfs:label "Shigar" ;
+    tg:locatedIn tgd:GilgitBaltistan .
+
+tgd:ShimshalPass a tg:Pass ;
+    rdfs:label "Shimshal Pass" ;
+    tg:elevation 4735 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Shispare a tg:Peak ;
+    rdfs:label "Shispare" ;
+    tg:elevation 7611 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:SkarduDistrict a tg:District ;
+    rdfs:label "Skardu" ;
+    tg:locatedIn tgd:GilgitBaltistan .
+
+tgd:SkarduTown a tg:Village ;
+    rdfs:label "Skardu" ;
+    tg:locatedIn tgd:SkarduDistrict .
+
+tgd:SnowDome a tg:Peak ;
+    rdfs:label "Snow Dome" ;
+    tg:elevation 5029 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:UltarMeadows a tg:Campsite ;
+    rdfs:label "Ultar Meadows" ;
+    tg:elevation 3270 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:UltarSar a tg:Peak ;
+    rdfs:label "Ultar Sar" ;
+    tg:elevation 7388 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:ZaniPass a tg:Pass ;
+    rdfs:label "Zani Pass" ;
+    tg:elevation 3840 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:Astore a tg:District ;
+    rdfs:label "Astore" ;
+    tg:locatedIn tgd:GilgitBaltistan .
+
+tgd:BroadPeak a tg:Peak ;
+    rdfs:label "Broad Peak" ;
+    tg:elevation 8051 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Diran a tg:Peak ;
+    rdfs:label "Diran" ;
+    tg:elevation 7266 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:GasherbrumI a tg:Peak ;
+    rdfs:label "Gasherbrum I" ;
+    tg:elevation 8080 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:GasherbrumII a tg:Peak ;
+    rdfs:label "Gasherbrum II" ;
+    tg:elevation 8035 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Gilgit a tg:District ;
+    rdfs:label "Gilgit" ;
+    tg:locatedIn tgd:GilgitBaltistan .
+
+tgd:Hopar a tg:Village ;
+    rdfs:label "Hopar" ;
+    tg:locatedIn tgd:Nagar .
+
+tgd:K2 a tg:Peak ;
+    rdfs:label "K2" ;
+    tg:elevation 8611 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Karimabad a tg:Village ;
+    rdfs:label "Karimabad" ;
+    tg:locatedIn tgd:Hunza .
+
+tgd:LailaPeak a tg:Peak ;
+    rdfs:label "Laila Peak" ;
+    tg:elevation 6096 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:MitrePeak a tg:Peak ;
+    rdfs:label "Mitre Peak" ;
+    tg:elevation 6010 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:NangaParbat a tg:Peak ;
+    rdfs:label "Nanga Parbat" ;
+    tg:elevation 8126 ;
+    tg:inRange tgd:Himalaya .
+
+tgd:PaijuPeak a tg:Peak ;
+    rdfs:label "Paiju Peak" ;
+    tg:elevation 6610 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Pakistan a tg:Country ;
+    rdfs:label "Pakistan" .
+
+tgd:Shagrom a tg:Village ;
+    rdfs:label "Shagrom" ;
+    tg:locatedIn tgd:Chitral .
+
+tgd:Spantik a tg:Peak ;
+    rdfs:label "Spantik (Golden Peak)" ;
+    tg:elevation 7027 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:TirichMir a tg:Peak ;
+    rdfs:label "Tirich Mir" ;
+    tg:elevation 7708 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:Uthool a tg:Village ;
+    rdfs:label "Uthool" ;
+    tg:locatedIn tgd:Chitral .
+
+tgd:Chitral a tg:District ;
+    rdfs:label "Chitral" ;
+    tg:locatedIn tgd:KhyberPakhtunkhwa .
+
+tgd:Ghizer a tg:District ;
+    rdfs:label "Ghizer" ;
+    tg:locatedIn tgd:GilgitBaltistan .
+
+tgd:Gulmit a tg:Village ;
+    rdfs:label "Gulmit" ;
+    tg:locatedIn tgd:Hunza .
+
+tgd:Hushe a tg:Village ;
+    rdfs:label "Hushe" ;
+    tg:locatedIn tgd:Ghanche .
+
+tgd:Masherbrum a tg:Peak ;
+    rdfs:label "Masherbrum" ;
+    tg:elevation 7821 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Minapin a tg:Village ;
+    rdfs:label "Minapin" ;
+    tg:locatedIn tgd:Nagar .
+
+tgd:Nagar a tg:District ;
+    rdfs:label "Nagar" ;
+    tg:locatedIn tgd:GilgitBaltistan .
+
+tgd:Naltar a tg:Village ;
+    rdfs:label "Naltar" ;
+    tg:locatedIn tgd:Gilgit .
+
+tgd:Shimshal a tg:Village ;
+    rdfs:label "Shimshal" ;
+    tg:locatedIn tgd:Hunza .
+
+tgd:Tato a tg:Village ;
+    rdfs:label "Tato" ;
+    tg:locatedIn tgd:Diamer .
+
+tgd:Very_Hard a tg:DifficultyLevel ;
+    rdfs:label "Very Hard" ;
+    tg:difficultyRank 4 .
+
+tgd:Askole a tg:Village ;
+    rdfs:label "Askole" ;
+    tg:locatedIn tgd:Shigar .
+
+tgd:Hunza a tg:District ;
+    rdfs:label "Hunza" ;
+    tg:locatedIn tgd:GilgitBaltistan .
+
+tgd:Rakaposhi a tg:Peak ;
+    rdfs:label "Rakaposhi" ;
+    tg:elevation 7788 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Moderate a tg:DifficultyLevel ;
+    rdfs:label "Moderate" ;
+    tg:difficultyRank 2 .
+
+tgd:Himalaya a tg:MountainRange ;
+    rdfs:label "Himalaya (Western)" .
+
+tgd:RestrictedZone a tg:PermitZone ;
+    rdfs:label "Restricted zone" .
+
+tgd:GilgitBaltistan a tg:Region ;
+    rdfs:label "Gilgit-Baltistan" ;
+    tg:locatedIn tgd:Pakistan .
+
+tgd:HinduKush a tg:MountainRange ;
+    rdfs:label "Hindu Kush" .
+
+tgd:Hard a tg:DifficultyLevel ;
+    rdfs:label "Hard" ;
+    tg:difficultyRank 3 .
+
+tgd:OpenZone a tg:PermitZone ;
+    rdfs:label "Open zone" .
+
+tgd:Karakoram a tg:MountainRange ;
+    rdfs:label "Karakoram" .
+

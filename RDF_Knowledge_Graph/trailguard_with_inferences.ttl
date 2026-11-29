@@ -1,0 +1,1505 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tg: <http://trailguard.pk/ontology#> .
+@prefix tgd: <http://trailguard.pk/resource/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://trailguard.pk/ontology> a owl:Ontology ;
+    dcterms:description "T-Box for trek planning and altitude-safety advice in Gilgit-Baltistan and Chitral (Team krr-24, AI3001 Iterations 1-2)." ;
+    dcterms:title "TrailGuard-PK Ontology" ;
+    owl:versionInfo "1.1" .
+
+tg:difficultyRank a owl:DatatypeProperty ;
+    rdfs:label "difficulty rank" ;
+    rdfs:domain tg:DifficultyLevel ;
+    rdfs:range xsd:integer .
+
+tg:durationDays a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "typical duration (days)" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range xsd:integer .
+
+tg:elevation a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "elevation (m)" ;
+    rdfs:domain tg:MountainFeature ;
+    rdfs:range xsd:integer .
+
+tg:endsAt a owl:ObjectProperty ;
+    rdfs:label "ends at" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range tg:Village ;
+    rdfs:subPropertyOf tg:visitsVillage .
+
+tg:fieldsToVerify a owl:DatatypeProperty ;
+    rdfs:label "fields to verify" ;
+    rdfs:comment "Provenance flag: attributes estimated or conflicting across guides." ;
+    rdfs:domain tg:Trek ;
+    rdfs:range xsd:string .
+
+tg:hasDifficulty a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has difficulty" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range tg:DifficultyLevel .
+
+tg:hasHighestPoint a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "has highest point" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range tg:MountainFeature .
+
+tg:inPermitZone a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:label "in permit zone" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range tg:PermitZone .
+
+tg:inRange a owl:ObjectProperty ;
+    rdfs:label "in range" ;
+    rdfs:domain tg:MountainFeature ;
+    rdfs:range tg:MountainRange .
+
+tg:maxAltitude a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "maximum altitude (m)" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range xsd:integer .
+
+tg:passesNearPeak a owl:ObjectProperty ;
+    rdfs:label "passes near peak" ;
+    rdfs:comment "Peak is on the route or prominently in view from the route, per operator or guide descriptions." ;
+    rdfs:domain tg:Trek ;
+    rdfs:range tg:Peak ;
+    owl:inverseOf tg:peakNearTrek .
+
+tg:requiresAcclimatization a owl:DatatypeProperty ;
+    rdfs:label "requires acclimatization" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range xsd:boolean .
+
+tg:requiresPermit a owl:DatatypeProperty ;
+    rdfs:label "requires permit" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range xsd:boolean .
+
+tg:seasonEndMonth a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "best season end month (1-12)" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range xsd:integer .
+
+tg:seasonStartMonth a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "best season start month (1-12)" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range xsd:integer .
+
+tg:sourceKeys a owl:DatatypeProperty ;
+    rdfs:label "source keys" ;
+    rdfs:comment "Keys into Dataset/sources.csv." ;
+    rdfs:domain tg:Trek ;
+    rdfs:range xsd:string .
+
+tg:traversesRange a owl:ObjectProperty ;
+    rdfs:label "traverses range" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range tg:MountainRange .
+
+tgd:ClosedZone a tg:PermitZone ;
+    rdfs:label "Closed zone" .
+
+tg:Country a owl:Class ;
+    rdfs:label "Country" ;
+    rdfs:subClassOf tg:Place .
+
+tg:ExtremeAltitudeRisk a owl:Class ;
+    rdfs:label "Extreme-altitude risk trek" ;
+    rdfs:comment "Trek whose maximum altitude is >= 5500 m. Derived by rule R2." ;
+    rdfs:subClassOf tg:HighAltitudeRisk .
+
+tg:locatedIn a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "located in" ;
+    rdfs:comment "Village -> District -> Region -> Country; transitive so Village locatedIn Region is inferred." ;
+    rdfs:domain tg:Place ;
+    rdfs:range tg:Place .
+
+tg:peakNearTrek a owl:ObjectProperty ;
+    rdfs:label "peak near trek" ;
+    rdfs:domain tg:Peak ;
+    rdfs:range tg:Trek .
+
+tg:startingPointOf a owl:ObjectProperty ;
+    rdfs:label "starting point of" ;
+    rdfs:domain tg:Village ;
+    rdfs:range tg:Trek .
+
+tg:startsFrom a owl:ObjectProperty ;
+    rdfs:label "starts from" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range tg:Village ;
+    rdfs:subPropertyOf tg:visitsVillage ;
+    owl:inverseOf tg:startingPointOf .
+
+tgd:BabuCamp a tg:Campsite,
+        tg:MountainFeature ;
+    rdfs:label "Babu Camp (Tirich Mir Base Camp)" ;
+    tg:elevation 4724 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:BainthaBrakk a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Baintha Brakk (The Ogre)" ;
+    tg:elevation 7285 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Snow_Lake_and_Hispar_La_Trek .
+
+tgd:BaturaSar a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Batura Sar" ;
+    tg:elevation 7795 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Batura_Glacier_Trek .
+
+tgd:BeyalCamp a tg:Campsite,
+        tg:MountainFeature ;
+    rdfs:label "Beyal Camp" ;
+    tg:elevation 3700 ;
+    tg:inRange tgd:Himalaya .
+
+tgd:BoesamPirPass a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Boesam Pir Pass" ;
+    tg:elevation 4902 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Boesam_Pir_and_Chapchingal_Pass_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:HunzaTrek,
+        tg:PermitRequiredTrek,
+        tg:Trek ;
+    rdfs:label "Boesam Pir and Chapchingal Pass Trek" ;
+    tg:durationDays 12 ;
+    tg:fieldsToVerify "season;difficulty" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:BoesamPirPass ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 4902 ;
+    tg:requiresAcclimatization true ;
+    tg:requiresPermit true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S2" ;
+    tg:startsFrom tgd:Shimshal ;
+    tg:startsInArea tgd:GilgitBaltistan,
+        tgd:Hunza,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Shimshal .
+
+tgd:BorithLake a tg:Lake,
+        tg:MountainFeature ;
+    rdfs:label "Borith Lake" ;
+    tg:elevation 2600 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Borith_Lake_Hike a tg:BeginnerFriendlyTrek,
+        tg:GilgitBaltistanTrek,
+        tg:HunzaTrek,
+        tg:Trek ;
+    rdfs:label "Borith Lake Hike" ;
+    tg:durationDays 1 ;
+    tg:endsAt tgd:Gulmit ;
+    tg:fieldsToVerify "altitude;days;season;zone" ;
+    tg:hasDifficulty tgd:Easy ;
+    tg:hasHighestPoint tgd:BorithLake ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 2600 ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 4 ;
+    tg:sourceKeys "S1" ;
+    tg:startsFrom tgd:Gulmit ;
+    tg:startsInArea tgd:GilgitBaltistan,
+        tgd:Hunza,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Gulmit .
+
+tgd:Chogolisa a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Chogolisa" ;
+    tg:elevation 7665 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:K2_Base_Camp_Trek .
+
+tgd:DadaraliPass a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Dadarali Pass" ;
+    tg:elevation 4890 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:Dadarali_Pass_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Dadarali Pass Trek" ;
+    tg:durationDays 11 ;
+    tg:fieldsToVerify "season" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:DadaraliPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4890 ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S2" ;
+    tg:startsFrom tgd:Phander ;
+    tg:startsInArea tgd:Ghizer,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:HinduKush ;
+    tg:visitsVillage tgd:Phander .
+
+tgd:DaintarPass a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Daintar Pass" ;
+    tg:elevation 4500 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:DarkotPass a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Darkot Pass" ;
+    tg:elevation 4575 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:Darkot_Pass_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:PermitRequiredTrek,
+        tg:Trek ;
+    rdfs:label "Darkot Pass Trek" ;
+    tg:durationDays 9 ;
+    tg:fieldsToVerify "days;season" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:DarkotPass ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 4575 ;
+    tg:requiresAcclimatization true ;
+    tg:requiresPermit true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S12" ;
+    tg:startsFrom tgd:Darkot ;
+    tg:startsInArea tgd:Ghizer,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:HinduKush ;
+    tg:visitsVillage tgd:Darkot .
+
+tgd:DeosaiPlains a tg:MountainFeature,
+        tg:Plateau ;
+    rdfs:label "Deosai Plains" ;
+    tg:elevation 4114 ;
+    tg:inRange tgd:Himalaya .
+
+tgd:Deosai_Plains_Crossing a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Deosai Plains Crossing" ;
+    tg:durationDays 5 ;
+    tg:endsAt tgd:SkarduTown ;
+    tg:fieldsToVerify "altitude;days;season" ;
+    tg:hasDifficulty tgd:Moderate ;
+    tg:hasHighestPoint tgd:DeosaiPlains ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4114 ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1" ;
+    tg:startsFrom tgd:Chillim ;
+    tg:startsInArea tgd:Astore,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Himalaya ;
+    tg:visitsVillage tgd:Chillim,
+        tgd:SkarduTown .
+
+tgd:DistaghilSar a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Distaghil Sar" ;
+    tg:elevation 7885 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Snow_Lake_and_Hispar_La_Trek .
+
+tgd:Easy a tg:DifficultyLevel ;
+    rdfs:label "Easy" ;
+    tg:difficultyRank 1 .
+
+tgd:GondogoroLa a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Gondogoro La" ;
+    tg:elevation 5585 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:GreatTrangoTower a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Great Trango Tower" ;
+    tg:elevation 6286 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:K2_Base_Camp_Trek .
+
+tgd:Haramosh a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Haramosh" ;
+    tg:elevation 7409 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Haramosh_La_and_Spantik_Base_Camp_Trek .
+
+tgd:HayalPass a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Hayal Pass" ;
+    tg:elevation 4700 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Hayal_Pass_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Hayal Pass Trek" ;
+    tg:durationDays 10 ;
+    tg:fieldsToVerify "zone;season;difficulty" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:HayalPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4700 ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S2" ;
+    tg:startsFrom tgd:Naltar ;
+    tg:startsInArea tgd:Gilgit,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Naltar .
+
+tgd:HisparLa a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Hispar La" ;
+    tg:elevation 5151 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:IstorONal a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Istor-o-Nal" ;
+    tg:elevation 7403 ;
+    tg:inRange tgd:HinduKush ;
+    tg:peakNearTrek tgd:Tirich_Mir_Base_Camp_Trek .
+
+tgd:K2BaseCamp a tg:Campsite,
+        tg:MountainFeature ;
+    rdfs:label "K2 Base Camp" ;
+    tg:elevation 5120 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:KarumberPass a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Karumber Pass" ;
+    tg:elevation 4343 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:Karumber_Pass_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Karumber Pass Trek" ;
+    tg:durationDays 20 ;
+    tg:fieldsToVerify "altitude (4343 vs 4600 across guides);days;zone;season;start_village" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:KarumberPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4343 ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S2;S9;S16" ;
+    tg:startsFrom tgd:Ishkoman ;
+    tg:startsInArea tgd:Ghizer,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:HinduKush ;
+    tg:visitsVillage tgd:Ishkoman .
+
+tgd:LadyFinger a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Bublimating (Lady Finger)" ;
+    tg:elevation 6000 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Ultar_Meadows_Trek .
+
+tgd:LatokI a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Latok I" ;
+    tg:elevation 7145 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Snow_Lake_and_Hispar_La_Trek .
+
+tgd:Malubiting a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Malubiting" ;
+    tg:elevation 7458 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Rush_Lake_and_Barpu_Glacier_Trek .
+
+tgd:MasherbrumLaPass a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Masherbrum La" ;
+    tg:elevation 5325 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:MazenoLa a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Mazeno La" ;
+    tg:elevation 5399 ;
+    tg:inRange tgd:Himalaya .
+
+tgd:MuztaghTower a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Muztagh Tower" ;
+    tg:elevation 7276 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:K2_Base_Camp_Trek .
+
+tgd:NaltarPass a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Naltar Pass" ;
+    tg:elevation 4600 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:NorthDiranCol a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "North Diran Col" ;
+    tg:elevation 5020 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Noshaq a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Noshaq" ;
+    tg:elevation 7492 ;
+    tg:inRange tgd:HinduKush ;
+    tg:peakNearTrek tgd:Tirich_Mir_Base_Camp_Trek .
+
+tgd:PassuSar a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Passu Sar" ;
+    tg:elevation 7476 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Batura_Glacier_Trek .
+
+tgd:PhargamAn a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Phargam An" ;
+    tg:elevation 4975 ;
+    tg:inRange tgd:HinduKush .
+
+tgd:Phargam_An_Trek a tg:ChitralTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Phargam An Trek" ;
+    tg:durationDays 12 ;
+    tg:fieldsToVerify "season;days" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:PhargamAn ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4975 ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S13" ;
+    tg:startsFrom tgd:Madaklasht ;
+    tg:startsInArea tgd:Chitral,
+        tgd:KhyberPakhtunkhwa,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:HinduKush ;
+    tg:visitsVillage tgd:Madaklasht .
+
+tgd:RakhiotPeak a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Rakhiot Peak" ;
+    tg:elevation 7070 ;
+    tg:inRange tgd:Himalaya ;
+    tg:peakNearTrek tgd:Around_Nanga_Parbat_Trek .
+
+tgd:RushLake a tg:Lake,
+        tg:MountainFeature ;
+    rdfs:label "Rush Lake" ;
+    tg:elevation 4694 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:RushPeak a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Rush Peak" ;
+    tg:elevation 5098 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Rush_Lake_and_Barpu_Glacier_Trek .
+
+tgd:ShimshalPass a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Shimshal Pass" ;
+    tg:elevation 4735 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:Shimshal_Pass_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:HunzaTrek,
+        tg:Trek ;
+    rdfs:label "Shimshal Pass Trek" ;
+    tg:durationDays 15 ;
+    tg:endsAt tgd:Shimshal ;
+    tg:fieldsToVerify "season" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:ShimshalPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4735 ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S3;S10" ;
+    tg:startsFrom tgd:Shimshal ;
+    tg:startsInArea tgd:GilgitBaltistan,
+        tgd:Hunza,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Shimshal .
+
+tgd:Shispare a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Shispare" ;
+    tg:elevation 7611 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Batura_Glacier_Trek .
+
+tgd:SkarduDistrict a tg:District,
+        tg:Place ;
+    rdfs:label "Skardu" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Pakistan .
+
+tgd:SnowDome a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Snow Dome" ;
+    tg:elevation 5029 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Daintar_Pass_Trek .
+
+tgd:UltarMeadows a tg:Campsite,
+        tg:MountainFeature ;
+    rdfs:label "Ultar Meadows" ;
+    tg:elevation 3270 ;
+    tg:inRange tgd:Karakoram .
+
+tgd:UltarSar a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Ultar Sar" ;
+    tg:elevation 7388 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Ultar_Meadows_Trek .
+
+tgd:ZaniPass a tg:MountainFeature,
+        tg:Pass ;
+    rdfs:label "Zani Pass" ;
+    tg:elevation 3840 ;
+    tg:inRange tgd:HinduKush .
+
+tg:BeginnerFriendlyTrek a owl:Class ;
+    rdfs:label "Beginner-friendly trek" ;
+    rdfs:comment "Not HighAltitudeRisk and graded Easy or Moderate. Derived by rule R4." ;
+    rdfs:subClassOf tg:Trek .
+
+tg:Plateau a owl:Class ;
+    rdfs:label "Plateau" ;
+    rdfs:subClassOf tg:MountainFeature .
+
+tg:Region a owl:Class ;
+    rdfs:label "Region (province or territory)" ;
+    rdfs:subClassOf tg:Place .
+
+tg:visitsVillage a owl:ObjectProperty ;
+    rdfs:label "visits village" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range tg:Village .
+
+tgd:Astore_Town a tg:Place,
+        tg:Village ;
+    rdfs:label "Astore" ;
+    tg:locatedIn tgd:Astore,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Around_Nanga_Parbat_Trek .
+
+tgd:BroadPeak a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Broad Peak" ;
+    tg:elevation 8051 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:K2_Base_Camp_Trek,
+        tgd:K2_Base_Camp_and_Gondogoro_La_Trek .
+
+tgd:Chillim a tg:Place,
+        tg:Village ;
+    rdfs:label "Chillim" ;
+    tg:locatedIn tgd:Astore,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Deosai_Plains_Crossing .
+
+tgd:Daintar_Pass_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Daintar Pass Trek" ;
+    tg:durationDays 10 ;
+    tg:fieldsToVerify "altitude (3690/4500/5000 conflict);days;range" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:DaintarPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4500 ;
+    tg:passesNearPeak tgd:SnowDome ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S2;S9" ;
+    tg:startsFrom tgd:Naltar ;
+    tg:startsInArea tgd:Gilgit,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Naltar .
+
+tgd:Darkot a tg:Place,
+        tg:Village ;
+    rdfs:label "Darkot" ;
+    tg:locatedIn tgd:Ghizer,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Darkot_Pass_Trek .
+
+tgd:Diamer a tg:District,
+        tg:Place ;
+    rdfs:label "Diamer" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Pakistan .
+
+tgd:Diran a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Diran" ;
+    tg:elevation 7266 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:North_Diran_Col_Trek,
+        tgd:Rakaposhi_Base_Camp_Trek .
+
+tgd:Fairy_Meadows_and_Nanga_Parbat_Base_Camp_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Fairy Meadows and Nanga Parbat Base Camp Trek" ;
+    tg:durationDays 3 ;
+    tg:endsAt tgd:Tato ;
+    tg:fieldsToVerify "altitude;season" ;
+    tg:hasDifficulty tgd:Moderate ;
+    tg:hasHighestPoint tgd:BeyalCamp ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 3700 ;
+    tg:passesNearPeak tgd:NangaParbat ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 5 ;
+    tg:sourceKeys "S1;S5;S8" ;
+    tg:startsFrom tgd:Tato ;
+    tg:startsInArea tgd:Diamer,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Himalaya ;
+    tg:visitsVillage tgd:Tato .
+
+tgd:GasherbrumI a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Gasherbrum I" ;
+    tg:elevation 8080 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:K2_Base_Camp_Trek,
+        tgd:K2_Base_Camp_and_Gondogoro_La_Trek .
+
+tgd:GasherbrumII a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Gasherbrum II" ;
+    tg:elevation 8035 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:K2_Base_Camp_Trek,
+        tgd:K2_Base_Camp_and_Gondogoro_La_Trek .
+
+tgd:Ghanche a tg:District,
+        tg:Place ;
+    rdfs:label "Ghanche" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Pakistan .
+
+tgd:Hispar a tg:Place,
+        tg:Village ;
+    rdfs:label "Hispar" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Nagar,
+        tgd:Pakistan .
+
+tgd:Ishkoman a tg:Place,
+        tg:Village ;
+    rdfs:label "Ishkoman" ;
+    tg:locatedIn tgd:Ghizer,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Karumber_Pass_Trek .
+
+tgd:K2 a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "K2" ;
+    tg:elevation 8611 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:K2_Base_Camp_Trek,
+        tgd:K2_Base_Camp_and_Gondogoro_La_Trek .
+
+tgd:LailaPeak a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Laila Peak" ;
+    tg:elevation 6096 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:K2_Base_Camp_and_Gondogoro_La_Trek,
+        tgd:Masherbrum_La_Pass_Trek .
+
+tgd:Madaklasht a tg:Place,
+        tg:Village ;
+    rdfs:label "Madaklasht" ;
+    tg:locatedIn tgd:Chitral,
+        tgd:KhyberPakhtunkhwa,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Phargam_An_Trek .
+
+tgd:MitrePeak a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Mitre Peak" ;
+    tg:elevation 6010 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:K2_Base_Camp_Trek,
+        tgd:K2_Base_Camp_and_Gondogoro_La_Trek .
+
+tgd:Naltar_Pass_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Naltar Pass Trek" ;
+    tg:durationDays 11 ;
+    tg:fieldsToVerify "season;range" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:NaltarPass ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4600 ;
+    tg:passesNearPeak tgd:Rakaposhi ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S2;S11" ;
+    tg:startsFrom tgd:Naltar ;
+    tg:startsInArea tgd:Gilgit,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Naltar .
+
+tgd:NangaParbat a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Nanga Parbat" ;
+    tg:elevation 8126 ;
+    tg:inRange tgd:Himalaya ;
+    tg:peakNearTrek tgd:Around_Nanga_Parbat_Trek,
+        tgd:Fairy_Meadows_and_Nanga_Parbat_Base_Camp_Trek .
+
+tgd:PaijuPeak a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Paiju Peak" ;
+    tg:elevation 6610 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:K2_Base_Camp_Trek,
+        tgd:K2_Base_Camp_and_Gondogoro_La_Trek .
+
+tgd:Passu a tg:Place,
+        tg:Village ;
+    rdfs:label "Passu" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Hunza,
+        tgd:Pakistan .
+
+tgd:Phander a tg:Place,
+        tg:Village ;
+    rdfs:label "Phander" ;
+    tg:locatedIn tgd:Ghizer,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Dadarali_Pass_Trek .
+
+tgd:Sassi a tg:Place,
+        tg:Village ;
+    rdfs:label "Sassi" ;
+    tg:locatedIn tgd:Gilgit,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Haramosh_La_and_Spantik_Base_Camp_Trek .
+
+tgd:SkarduTown a tg:Place,
+        tg:Village ;
+    rdfs:label "Skardu" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Pakistan,
+        tgd:SkarduDistrict .
+
+tgd:Spantik a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Spantik (Golden Peak)" ;
+    tg:elevation 7027 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Haramosh_La_and_Spantik_Base_Camp_Trek,
+        tgd:Rush_Lake_and_Barpu_Glacier_Trek .
+
+tgd:TirichMir a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Tirich Mir" ;
+    tg:elevation 7708 ;
+    tg:inRange tgd:HinduKush ;
+    tg:peakNearTrek tgd:Tirich_Mir_Base_Camp_Trek,
+        tgd:Zani_Pass_Trek .
+
+tgd:Zani_Pass_Trek a tg:ChitralTrek,
+        tg:HighAltitudeRisk,
+        tg:PermitRequiredTrek,
+        tg:Trek ;
+    rdfs:label "Zani Pass Trek" ;
+    tg:durationDays 5 ;
+    tg:endsAt tgd:Shagrom ;
+    tg:fieldsToVerify "days;season" ;
+    tg:hasDifficulty tgd:Moderate ;
+    tg:hasHighestPoint tgd:ZaniPass ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 3840 ;
+    tg:passesNearPeak tgd:TirichMir ;
+    tg:requiresAcclimatization true ;
+    tg:requiresPermit true ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 5 ;
+    tg:sourceKeys "S1;S13" ;
+    tg:startsFrom tgd:Uthool ;
+    tg:startsInArea tgd:Chitral,
+        tgd:KhyberPakhtunkhwa,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:HinduKush ;
+    tg:visitsVillage tgd:Shagrom,
+        tgd:Uthool .
+
+tg:ChitralTrek a owl:Class ;
+    rdfs:label "Chitral trek" ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( tg:Trek [ a owl:Restriction ;
+                        owl:hasValue tgd:Chitral ;
+                        owl:onProperty tg:startsInArea ] ) ] .
+
+tg:Lake a owl:Class ;
+    rdfs:label "Lake" ;
+    rdfs:subClassOf tg:MountainFeature .
+
+tg:startsInArea a owl:ObjectProperty ;
+    rdfs:label "starts in area" ;
+    rdfs:domain tg:Trek ;
+    rdfs:range tg:Place ;
+    owl:propertyChainAxiom ( tg:startsFrom tg:locatedIn ) .
+
+tgd:Around_Nanga_Parbat_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Around Nanga Parbat (Mazeno La) Trek" ;
+    tg:durationDays 14 ;
+    tg:endsAt tgd:Tato ;
+    tg:fieldsToVerify "altitude;days;season;end_village" ;
+    tg:hasDifficulty tgd:Very_Hard ;
+    tg:hasHighestPoint tgd:MazenoLa ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 5399 ;
+    tg:passesNearPeak tgd:NangaParbat,
+        tgd:RakhiotPeak ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S5" ;
+    tg:startsFrom tgd:Astore_Town ;
+    tg:startsInArea tgd:Astore,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Himalaya ;
+    tg:visitsVillage tgd:Astore_Town,
+        tgd:Tato .
+
+tgd:Haramosh_La_and_Spantik_Base_Camp_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Haramosh La and Spantik Base Camp Trek" ;
+    tg:durationDays 18 ;
+    tg:fieldsToVerify "season;peaks" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4997 ;
+    tg:passesNearPeak tgd:Haramosh,
+        tgd:Spantik ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S9" ;
+    tg:startsFrom tgd:Sassi ;
+    tg:startsInArea tgd:Gilgit,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Sassi .
+
+tgd:Hopar a tg:Place,
+        tg:Village ;
+    rdfs:label "Hopar" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Nagar,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Rush_Lake_and_Barpu_Glacier_Trek .
+
+tgd:Karimabad a tg:Place,
+        tg:Village ;
+    rdfs:label "Karimabad" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Hunza,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Ultar_Meadows_Trek .
+
+tgd:Masherbrum a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Masherbrum" ;
+    tg:elevation 7821 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:K2_Base_Camp_Trek,
+        tgd:K2_Base_Camp_and_Gondogoro_La_Trek,
+        tgd:Masherbrum_La_Pass_Trek .
+
+tgd:Masherbrum_La_Pass_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:PermitRequiredTrek,
+        tg:Trek ;
+    rdfs:label "Masherbrum La Pass Trek" ;
+    tg:durationDays 22 ;
+    tg:endsAt tgd:Hushe ;
+    tg:fieldsToVerify "zone;days;season;peaks" ;
+    tg:hasDifficulty tgd:Very_Hard ;
+    tg:hasHighestPoint tgd:MasherbrumLaPass ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 5325 ;
+    tg:passesNearPeak tgd:LailaPeak,
+        tgd:Masherbrum ;
+    tg:requiresAcclimatization true ;
+    tg:requiresPermit true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S7" ;
+    tg:startsFrom tgd:Hushe ;
+    tg:startsInArea tgd:Ghanche,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Hushe .
+
+tgd:North_Diran_Col_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "North Diran Col Trek" ;
+    tg:durationDays 15 ;
+    tg:fieldsToVerify "start_village;zone;season;peaks" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:NorthDiranCol ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 5020 ;
+    tg:passesNearPeak tgd:Diran,
+        tgd:Rakaposhi ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S7" ;
+    tg:startsFrom tgd:Minapin ;
+    tg:startsInArea tgd:GilgitBaltistan,
+        tgd:Nagar,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Minapin .
+
+tgd:Rakaposhi_Base_Camp_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Rakaposhi Base Camp Trek" ;
+    tg:durationDays 4 ;
+    tg:endsAt tgd:Minapin ;
+    tg:fieldsToVerify "season" ;
+    tg:hasDifficulty tgd:Moderate ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4000 ;
+    tg:passesNearPeak tgd:Diran,
+        tgd:Rakaposhi ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 5 ;
+    tg:sourceKeys "S1;S5" ;
+    tg:startsFrom tgd:Minapin ;
+    tg:startsInArea tgd:GilgitBaltistan,
+        tgd:Nagar,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Minapin .
+
+tgd:Very_Hard a tg:DifficultyLevel ;
+    rdfs:label "Very Hard" ;
+    tg:difficultyRank 4 .
+
+tg:PermitZone a owl:Class ;
+    rdfs:label "Permit zone" ;
+    rdfs:comment "Open, Restricted or Closed zone as defined by the Ministry of Tourism, Pakistan." .
+
+tgd:Astore a tg:District,
+        tg:Place ;
+    rdfs:label "Astore" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Pakistan .
+
+tgd:Batura_Glacier_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:HunzaTrek,
+        tg:Trek ;
+    rdfs:label "Batura Glacier Trek" ;
+    tg:durationDays 16 ;
+    tg:endsAt tgd:Passu ;
+    tg:fieldsToVerify "season;peaks" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4733 ;
+    tg:passesNearPeak tgd:BaturaSar,
+        tgd:PassuSar,
+        tgd:Shispare ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S9" ;
+    tg:startsFrom tgd:Gulmit ;
+    tg:startsInArea tgd:GilgitBaltistan,
+        tgd:Hunza,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Gulmit,
+        tgd:Passu .
+
+tgd:Rakaposhi a tg:MountainFeature,
+        tg:Peak ;
+    rdfs:label "Rakaposhi" ;
+    tg:elevation 7788 ;
+    tg:inRange tgd:Karakoram ;
+    tg:peakNearTrek tgd:Naltar_Pass_Trek,
+        tgd:North_Diran_Col_Trek,
+        tgd:Rakaposhi_Base_Camp_Trek,
+        tgd:Ultar_Meadows_Trek .
+
+tgd:Rush_Lake_and_Barpu_Glacier_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:Trek ;
+    rdfs:label "Rush Lake and Barpu Glacier Trek" ;
+    tg:durationDays 8 ;
+    tg:endsAt tgd:Hopar ;
+    tg:fieldsToVerify "altitude;days;season;peaks" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:RushLake ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 4694 ;
+    tg:passesNearPeak tgd:Malubiting,
+        tgd:RushPeak,
+        tgd:Spantik ;
+    tg:requiresAcclimatization true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1" ;
+    tg:startsFrom tgd:Hopar ;
+    tg:startsInArea tgd:GilgitBaltistan,
+        tgd:Nagar,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Hopar .
+
+tgd:Shagrom a tg:Place,
+        tg:Village ;
+    rdfs:label "Shagrom" ;
+    tg:locatedIn tgd:Chitral,
+        tgd:KhyberPakhtunkhwa,
+        tgd:Pakistan .
+
+tgd:Shigar a tg:District,
+        tg:Place ;
+    rdfs:label "Shigar" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Pakistan .
+
+tgd:Snow_Lake_and_Hispar_La_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:PermitRequiredTrek,
+        tg:Trek ;
+    rdfs:label "Snow Lake and Hispar La Trek" ;
+    tg:durationDays 13 ;
+    tg:endsAt tgd:Hispar ;
+    tg:fieldsToVerify "season;peaks" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:HisparLa ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 5151 ;
+    tg:passesNearPeak tgd:BainthaBrakk,
+        tgd:DistaghilSar,
+        tgd:LatokI ;
+    tg:requiresAcclimatization true ;
+    tg:requiresPermit true ;
+    tg:seasonEndMonth 9 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S1;S5;S6" ;
+    tg:startsFrom tgd:Askole ;
+    tg:startsInArea tgd:GilgitBaltistan,
+        tgd:Pakistan,
+        tgd:Shigar ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Askole,
+        tgd:Hispar .
+
+tgd:Tirich_Mir_Base_Camp_Trek a tg:ChitralTrek,
+        tg:HighAltitudeRisk,
+        tg:PermitRequiredTrek,
+        tg:Trek ;
+    rdfs:label "Tirich Mir Base Camp Trek" ;
+    tg:durationDays 10 ;
+    tg:endsAt tgd:Shagrom ;
+    tg:fieldsToVerify "altitude (4500-4724 across guides)" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:BabuCamp ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 4724 ;
+    tg:passesNearPeak tgd:IstorONal,
+        tgd:Noshaq,
+        tgd:TirichMir ;
+    tg:requiresAcclimatization true ;
+    tg:requiresPermit true ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 5 ;
+    tg:sourceKeys "S1;S13;S14" ;
+    tg:startsFrom tgd:Uthool ;
+    tg:startsInArea tgd:Chitral,
+        tgd:KhyberPakhtunkhwa,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:HinduKush ;
+    tg:visitsVillage tgd:Shagrom,
+        tgd:Uthool .
+
+tgd:Ultar_Meadows_Trek a tg:BeginnerFriendlyTrek,
+        tg:GilgitBaltistanTrek,
+        tg:HunzaTrek,
+        tg:Trek ;
+    rdfs:label "Ultar Meadows Trek" ;
+    tg:durationDays 2 ;
+    tg:endsAt tgd:Karimabad ;
+    tg:fieldsToVerify "days;season;peaks;zone" ;
+    tg:hasDifficulty tgd:Moderate ;
+    tg:hasHighestPoint tgd:UltarMeadows ;
+    tg:inPermitZone tgd:OpenZone ;
+    tg:maxAltitude 3270 ;
+    tg:passesNearPeak tgd:LadyFinger,
+        tgd:Rakaposhi,
+        tgd:UltarSar ;
+    tg:seasonEndMonth 10 ;
+    tg:seasonStartMonth 5 ;
+    tg:sourceKeys "S17" ;
+    tg:startsFrom tgd:Karimabad ;
+    tg:startsInArea tgd:GilgitBaltistan,
+        tgd:Hunza,
+        tgd:Pakistan ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Karimabad .
+
+tgd:Uthool a tg:Place,
+        tg:Village ;
+    rdfs:label "Uthool" ;
+    tg:locatedIn tgd:Chitral,
+        tgd:KhyberPakhtunkhwa,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Tirich_Mir_Base_Camp_Trek,
+        tgd:Zani_Pass_Trek .
+
+tg:Campsite a owl:Class ;
+    rdfs:label "Campsite or base camp" ;
+    rdfs:subClassOf tg:MountainFeature .
+
+tg:HunzaTrek a owl:Class ;
+    rdfs:label "Hunza trek" ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( tg:Trek [ a owl:Restriction ;
+                        owl:hasValue tgd:Hunza ;
+                        owl:onProperty tg:startsInArea ] ) ] .
+
+tg:MountainRange a owl:Class ;
+    rdfs:label "Mountain range" .
+
+tgd:Gulmit a tg:Place,
+        tg:Village ;
+    rdfs:label "Gulmit" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Hunza,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Batura_Glacier_Trek,
+        tgd:Borith_Lake_Hike .
+
+tgd:Hushe a tg:Place,
+        tg:Village ;
+    rdfs:label "Hushe" ;
+    tg:locatedIn tgd:Ghanche,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Masherbrum_La_Pass_Trek .
+
+tgd:Minapin a tg:Place,
+        tg:Village ;
+    rdfs:label "Minapin" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Nagar,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:North_Diran_Col_Trek,
+        tgd:Rakaposhi_Base_Camp_Trek .
+
+tgd:Moderate a tg:DifficultyLevel ;
+    rdfs:label "Moderate" ;
+    tg:difficultyRank 2 .
+
+tgd:Shimshal a tg:Place,
+        tg:Village ;
+    rdfs:label "Shimshal" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Hunza,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Boesam_Pir_and_Chapchingal_Pass_Trek,
+        tgd:Shimshal_Pass_Trek .
+
+tgd:Tato a tg:Place,
+        tg:Village ;
+    rdfs:label "Tato" ;
+    tg:locatedIn tgd:Diamer,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Fairy_Meadows_and_Nanga_Parbat_Base_Camp_Trek .
+
+tg:DifficultyLevel a owl:Class ;
+    rdfs:label "Difficulty level" .
+
+tgd:Ghizer a tg:District,
+        tg:Place ;
+    rdfs:label "Ghizer" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Pakistan .
+
+tgd:Gilgit a tg:District,
+        tg:Place ;
+    rdfs:label "Gilgit" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Pakistan .
+
+tgd:Nagar a tg:District,
+        tg:Place ;
+    rdfs:label "Nagar" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Pakistan .
+
+tgd:Naltar a tg:Place,
+        tg:Village ;
+    rdfs:label "Naltar" ;
+    tg:locatedIn tgd:Gilgit,
+        tgd:GilgitBaltistan,
+        tgd:Pakistan ;
+    tg:startingPointOf tgd:Daintar_Pass_Trek,
+        tgd:Hayal_Pass_Trek,
+        tgd:Naltar_Pass_Trek .
+
+tgd:Askole a tg:Place,
+        tg:Village ;
+    rdfs:label "Askole" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Pakistan,
+        tgd:Shigar ;
+    tg:startingPointOf tgd:K2_Base_Camp_Trek,
+        tgd:K2_Base_Camp_and_Gondogoro_La_Trek,
+        tgd:Snow_Lake_and_Hispar_La_Trek .
+
+tgd:Chitral a tg:District,
+        tg:Place ;
+    rdfs:label "Chitral" ;
+    tg:locatedIn tgd:KhyberPakhtunkhwa,
+        tgd:Pakistan .
+
+tgd:KhyberPakhtunkhwa a tg:Place,
+        tg:Region ;
+    rdfs:label "Khyber Pakhtunkhwa" ;
+    tg:locatedIn tgd:Pakistan .
+
+tg:PermitRequiredTrek a owl:Class ;
+    rdfs:label "Permit-required trek" ;
+    rdfs:comment "Trek located in a Restricted zone. Derived by rule R3." ;
+    rdfs:subClassOf tg:Trek .
+
+tgd:Himalaya a tg:MountainRange ;
+    rdfs:label "Himalaya (Western)" .
+
+tgd:RestrictedZone a tg:PermitZone ;
+    rdfs:label "Restricted zone" .
+
+tgd:K2_Base_Camp_and_Gondogoro_La_Trek a tg:ExtremeAltitudeRisk,
+        tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:PermitRequiredTrek,
+        tg:Trek ;
+    rdfs:label "K2 Base Camp and Gondogoro La Trek" ;
+    tg:durationDays 16 ;
+    tg:endsAt tgd:Hushe ;
+    tg:fieldsToVerify "zone;season" ;
+    tg:hasDifficulty tgd:Very_Hard ;
+    tg:hasHighestPoint tgd:GondogoroLa ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 5585 ;
+    tg:passesNearPeak tgd:BroadPeak,
+        tgd:GasherbrumI,
+        tgd:GasherbrumII,
+        tgd:K2,
+        tgd:LailaPeak,
+        tgd:Masherbrum,
+        tgd:MitrePeak,
+        tgd:PaijuPeak ;
+    tg:requiresAcclimatization true ;
+    tg:requiresPermit true ;
+    tg:seasonEndMonth 8 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S4;S5;S6" ;
+    tg:startsFrom tgd:Askole ;
+    tg:startsInArea tgd:GilgitBaltistan,
+        tgd:Pakistan,
+        tgd:Shigar ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Askole,
+        tgd:Hushe .
+
+tg:District a owl:Class ;
+    rdfs:label "District" ;
+    rdfs:subClassOf tg:Place .
+
+tgd:Hunza a tg:District,
+        tg:Place ;
+    rdfs:label "Hunza" ;
+    tg:locatedIn tgd:GilgitBaltistan,
+        tgd:Pakistan .
+
+tgd:K2_Base_Camp_Trek a tg:GilgitBaltistanTrek,
+        tg:HighAltitudeRisk,
+        tg:PermitRequiredTrek,
+        tg:Trek ;
+    rdfs:label "K2 Base Camp Trek" ;
+    tg:durationDays 14 ;
+    tg:endsAt tgd:Askole ;
+    tg:fieldsToVerify "zone;season" ;
+    tg:hasDifficulty tgd:Hard ;
+    tg:hasHighestPoint tgd:K2BaseCamp ;
+    tg:inPermitZone tgd:RestrictedZone ;
+    tg:maxAltitude 5120 ;
+    tg:passesNearPeak tgd:BroadPeak,
+        tgd:Chogolisa,
+        tgd:GasherbrumI,
+        tgd:GasherbrumII,
+        tgd:GreatTrangoTower,
+        tgd:K2,
+        tgd:Masherbrum,
+        tgd:MitrePeak,
+        tgd:MuztaghTower,
+        tgd:PaijuPeak ;
+    tg:requiresAcclimatization true ;
+    tg:requiresPermit true ;
+    tg:seasonEndMonth 8 ;
+    tg:seasonStartMonth 6 ;
+    tg:sourceKeys "S4;S5" ;
+    tg:startsFrom tgd:Askole ;
+    tg:startsInArea tgd:GilgitBaltistan,
+        tgd:Pakistan,
+        tgd:Shigar ;
+    tg:traversesRange tgd:Karakoram ;
+    tg:visitsVillage tgd:Askole .
+
+tgd:HinduKush a tg:MountainRange ;
+    rdfs:label "Hindu Kush" .
+
+tg:Pass a owl:Class ;
+    rdfs:label "Pass" ;
+    rdfs:comment "Pass, col or La." ;
+    rdfs:subClassOf tg:MountainFeature .
+
+tgd:Hard a tg:DifficultyLevel ;
+    rdfs:label "Hard" ;
+    tg:difficultyRank 3 .
+
+tgd:OpenZone a tg:PermitZone ;
+    rdfs:label "Open zone" .
+
+tg:GilgitBaltistanTrek a owl:Class ;
+    rdfs:label "Gilgit-Baltistan trek" ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( tg:Trek [ a owl:Restriction ;
+                        owl:hasValue tgd:GilgitBaltistan ;
+                        owl:onProperty tg:startsInArea ] ) ] .
+
+tg:HighAltitudeRisk a owl:Class ;
+    rdfs:label "High-altitude risk trek" ;
+    rdfs:comment "Trek whose maximum altitude is >= 3500 m (very-high-altitude band). Derived by rule R1, never stored." ;
+    rdfs:subClassOf tg:Trek .
+
+tg:Village a owl:Class ;
+    rdfs:label "Village" ;
+    rdfs:subClassOf tg:Place .
+
+tg:Peak a owl:Class ;
+    rdfs:label "Peak" ;
+    rdfs:subClassOf tg:MountainFeature .
+
+tg:Place a owl:Class ;
+    rdfs:label "Place" ;
+    rdfs:comment "Administrative or settlement place used for location reasoning." .
+
+tg:Trek a owl:Class ;
+    rdfs:label "Trek" ;
+    rdfs:comment "A named trekking route with a start village, a highest point, a permit zone and a difficulty." .
+
+tgd:GilgitBaltistan a tg:Place,
+        tg:Region ;
+    rdfs:label "Gilgit-Baltistan" ;
+    tg:locatedIn tgd:Pakistan .
+
+tgd:Karakoram a tg:MountainRange ;
+    rdfs:label "Karakoram" .
+
+tgd:Pakistan a tg:Country,
+        tg:Place ;
+    rdfs:label "Pakistan" .
+
+tg:MountainFeature a owl:Class ;
+    rdfs:label "Mountain feature" ;
+    rdfs:comment "Any named natural feature a trek can pass, cross or end at." .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( tg:Peak tg:Pass tg:Lake tg:Campsite tg:Plateau ) .
+
