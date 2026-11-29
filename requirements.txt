@@ -1,0 +1,11 @@
+# Python 3.10 or newer
+rdflib==7.6.0
+owlrl==7.6.2
+pandas>=2.2
+numpy>=1.26
+networkx>=3.2
+matplotlib>=3.8
+scikit-learn>=1.4
+openai>=1.40
+python-dotenv>=1.0
+streamlit>=1.40
