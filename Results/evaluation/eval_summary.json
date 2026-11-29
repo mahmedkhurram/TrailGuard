@@ -1,0 +1,14 @@
+{
+  "model": "openrouter/free",
+  "base_url": "https://openrouter.ai/api/v1",
+  "temperature": 0.0,
+  "max_tokens": 700,
+  "questions": 10,
+  "correct_A": 0,
+  "correct_B": 4,
+  "evidence_A": 0,
+  "evidence_B": 6,
+  "wrong_items_A": 19,
+  "wrong_items_B": 1,
+  "run_at": "2026-11-29 18:16:21"
+}

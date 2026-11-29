@@ -1,0 +1,25 @@
+[
+ {
+  "question": "What is the permit fee for the K2 Base Camp Trek?",
+  "status": "insufficient (LLM judged the retrieved facts not enough)",
+  "answer": "INSUFFICIENT EVIDENCE: the knowledge graph does not contain the permit fee amount for the K2 Base Camp Trek.\n\nRelated facts the graph does contain:\n- The trek is in a Restricted zone [F11]\n- It is classified as a Permit-required trek (inferred via rule R3) [F26]\n- It requires a permit (inferred via rule R3) [F29]\n- It starts from Askole in Gilgit-Baltistan, Pakistan [F1, F3, F4, F5]",
+  "linked": [
+   "K2 Base Camp Trek"
+  ]
+ },
+ {
+  "question": "Which hotels can I stay at in Skardu?",
+  "status": "insufficient (LLM judged the retrieved facts not enough)",
+  "answer": "INSUFFICIENT EVIDENCE: the knowledge graph does not contain any hotels or accommodation options in Skardu.\n\nThe graph only contains facts about Skardu's administrative status (village and district) and its location in Gilgit-Baltistan and Pakistan [F1, F2, F3, F4, F5, F6, F7].",
+  "linked": [
+   "Skardu",
+   "Skardu"
+  ]
+ },
+ {
+  "question": "What is the capital of France?",
+  "status": "insufficient (no facts retrieved, LLM not called)",
+  "answer": "INSUFFICIENT EVIDENCE: the knowledge graph has no facts that match this question (no trek, peak, place or concept from the graph was found in it), so no answer is given.",
+  "linked": []
+ }
+]

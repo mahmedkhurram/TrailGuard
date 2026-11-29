@@ -1,0 +1,79 @@
+cq,type,question,expected,answer_A_llm_only,answer_B_kg_grounded,correct_A,correct_B,evidence_A,evidence_B,score_A,score_B,wrong_items_A,wrong_items_B,missing_items_A,missing_items_B,status_B,cited_B,facts_retrieved_B,manual_override
+CQ02,filtering,"Which restricted-zone treks stay below 4,500 m and last at most 12 days?",Zani Pass Trek,[LLM error] No answer text from recursive/flint-v1.0:free (finish_reason=length).,[LLM error] No answer text from liquid/lfm-3-1.7b:free (finish_reason=length).,No,No,No,No,no answer,no answer,,,,,llm_error,,114,
+CQ03,multi-hop,"Which treks start from a village in Hunza and pass a peak above 6,000 m?",Batura Glacier Trek; Batura Sar; Passu Sar; Rakaposhi; Shispare; Ultar Meadows Trek; Ultar Sar,[LLM error] No answer text from liquid/lfm-3-1.7b:free (finish_reason=length).,[LLM error] No answer text from liquid/lfm-3-1.7b:free (finish_reason=length).,No,No,No,No,no answer,no answer,,,,,llm_error,,90,
+CQ04,multi-hop + property path,"For treks starting in Khyber Pakhtunkhwa, which peaks do they pass and in which range do those peaks lie?",Hindu Kush; Istor-o-Nal; Noshaq; Tirich Mir; Tirich Mir Base Camp Trek; Zani Pass Trek,"**Direct Answer:**
+Major treks starting in Khyber Pakhtunkhwa (KP) pass the following notable peaks in their respective ranges:
+
+| Trek (KP Trailhead) | Key Peaks Passed / Viewed | Mountain Range |
+| :--- | :--- | :--- |
+| **K2 Base Camp / Gondogoro La** (Askole/Shigar access via KP historically, now mostly GB) | **K2 (8,611m), Broad Peak (8,051m), Gasherbrum I–IV, Masherbrum (7,821m)** | **Karakoram** |
+| **Nanga Parbat Base Camp / Mazeno Pass** (Chilas/Raikot Bridge) | **Nanga Parbat (8,126m), Raikot Peak (7,070m)** | **Himalaya** (Western anchor) |
+| **Rakaposhi Base Camp** (Minapin, Nagar - accessed via KKH from KP) | **Rakaposhi (7,788m), Diran (7,266m)** | **Karakoram** (Rakaposhi-Haramosh) |
+| **Patundas / Batura Glacier** (Passu/Ghulkin - accessed via KKH from KP) | **Batura Sar (7,795m), Passu Cones (6,106m), Shispare (7,611m)** | **Karakoram** (Batura Muztagh) |
+| **Darkot Pass / Yasin Valley** (Darkot, Broghil - Upper Chitral) | **Koyo Zom (6,871m), Darkot Peak (6,500m+)** | **Hindu Raj** |
+| **Broghil Pass / Chiantar Glacier** (Broghil Valley, Upper Chitral) | **Istor-o-Nal (7,403m), Noshaq (7,492m - border)** | **Hindu Kush** |
+| **Udren Zom / Roshgol** (Ushu/Gabral, Swat Kohistan) | **Udren Zom (7,140m), Lunkho e Dosare (6,901m)** | **Hindu Kush** |
+| **Kumrat / Jahaz Banda / Katora Lake** (Dir/Upper Dir) | **Dudipatsar Peaks (~5,800m), Falak Sar (5,918m)** | **Hindu Raj / Himalaya fringe** |
+| **Mahodand / Bashigram Lake** (Kalam, Swat) | **Falak Sar (5,918m), Mankial Sar (6,000m+)** | **Hindu Raj** |
+
+**Short Explanation:**
+KP serves as the primary southern gateway to the **Karakoram","All three treks start in Khyber Pakhtunkhwa (via startsFrom → locatedIn+ → Khyber Pakhtunkhwa) [F2, reasoning paths]. Of these, two have ""passes near peak"" facts; Phargam An Trek has none.
+
+Peaks passed and their ranges:
+
+- Tirich Mir Base Camp Trek passes near:
+  - Istor-o-Nal [F26] — lies in the Hindu Kush [F39]
+  - Noshaq [F27] — lies in the Hindu",No,No,No,Yes,"recall 0.50, precision 0.14","recall 0.67, precision 0.80",Batura Glacier Trek; Batura Sar; Broad Peak; Darkot Pass Trek; Diran; Fairy Meadows and Nanga Parbat Base Camp Trek; Gasherbrum I; Haramosh; Himalaya (Western); K2; K2 Base Camp Trek; K2 Base Camp and Gondogoro La Trek; Karakoram; Masherbrum; Nanga Parbat; Rakaposhi; Rakaposhi Base Camp Trek; Shispare,Phargam An Trek,Tirich Mir; Tirich Mir Base Camp Trek; Zani Pass Trek,Tirich Mir; Zani Pass Trek,grounded,F2 F26 F27 F39,55,
+CQ07,aggregation,"Which mountain range has the most treks, and what is their average maximum altitude?","range=Karakoram, treks=16, avgMaxAlt=4621",[LLM error] No answer text from nvidia/nemotron-3.5-super-vl:free (finish_reason=length).,"Karakoram has the most treks, with an average maximum altitude of 4621 m [A1].",No,No,No,Yes,no answer,0/1 expected rows with correct numbers,,,,Karakoram,grounded,A1,3,
+CQ08,aggregation,What is the average maximum altitude and duration for each difficulty level?,"difficulty=Very Hard, avgMaxAlt=5436, avgDays=17; difficulty=Hard, avgMaxAlt=4791, avgDays=13; difficulty=Easy, avgMaxAlt=2600, avgDays=1; difficulty=Moderate, avgMaxAlt=3785, avgDays=4","I don't have access to a specific dataset or table that defines these values, so I can't give exact figures tied to a particular source. However, based on common difficulty classifications used for Northern Pakistan treks, here are typical ranges:
+
+| Difficulty | Avg. Max Altitude | Avg. Duration |
+|------------|-------------------|---------------|
+| Easy | ~2,500–3,500 m | 2–4 days |
+| Moderate | ~3,500–4,500 m | 5–7 days |
+| Difficult | ~4,500–5,500 m | 8–12 days |
+| Strenuous/Expert | 5,500 m+ | 13+ days |
+
+**Note:** These are general estimates. If you're referring to a specific trek list, brochure, or dataset, please share it and I can calculate the averages precisely.","Easy: average maximum altitude 2600 m, average duration 1.0 days.
+Moderate: average maximum altitude 3785 m, average duration 3.8 days.
+Hard: average maximum altitude 4791 m, average duration 12.8 days.
+Very Hard: average maximum altitude 5436 m, average duration 17.3 days.
+
+Supporting facts: [A1, A2, A3, A4]",No,Yes,No,Yes,0/4 expected rows with correct numbers,4/4 expected rows with correct numbers,,,Very Hard; Hard; Easy; Moderate,,grounded,A1 A2 A3 A4,4,
+CQ09,inference (R1),Which treks are high-altitude risk treks and therefore require acclimatization days?,K2 Base Camp and Gondogoro La Trek; Around Nanga Parbat (Mazeno La) Trek; Masherbrum La Pass Trek; Snow Lake and Hispar La Trek; K2 Base Camp Trek; North Diran Col Trek; Haramosh La and Spantik Base Camp Trek; Phargam An Trek; Boesam Pir and Chapchingal Pass Trek; Dadarali Pass Trek; Shimshal Pass Trek; Batura Glacier Trek; Tirich Mir Base Camp Trek; Hayal Pass Trek; Rush Lake and Barpu Glacier Trek; Naltar Pass Trek; Darkot Pass Trek; Daintar Pass Trek; Karumber Pass Trek; Deosai Plains Crossing; Rakaposhi Base Camp Trek; Zani Pass Trek; Fairy Meadows and Nanga Parbat Base Camp Trek,[LLM error] No answer text from nvidia/nemotron-3.5-super-vl:free (finish_reason=length).,[LLM error] No answer text from liquid/lfm-3-1.7b:free (finish_reason=length).,No,No,No,No,no answer,no answer,,,,,llm_error,,204,
+CQ10,multi-hop + inference (R3),In which districts do permit-required treks start?,Shigar; Chitral; Ghanche; Ghizer; Hunza,[LLM error] No answer text from recursive/flint-v1.0:free (finish_reason=length).,"Five areas: Hunza, Ghizer, Shigar, Ghanche, and Chitral.
+
+All 8 treks in the graph are permit-required (inferred by rule R3 from their Restricted-zone status [F8, F23, F37, F51, F66, F80, F94, F108] → [F13, F27, F41, F56, F70, F84, F98, F112]). Their starting areas:
+
+- Hunza — Boesam Pir and Chapchingal Pass Trek, from Shimshal [F1, F2]
+- Ghizer — Darkot Pass Trek, from Darkot [F16, F17]
+- Shigar — K2 Base Camp Trek [F30, F31], K2 Base Camp and Gondogoro La Trek [F44, F45], Snow Lake and Hispar La Trek [F73, F74], all from Askole
+- Ghanche — Masherbrum La Pass Trek, from Hushe [F59, F60]
+- Chitral — Tirich Mir Base Camp Trek [F87, F88] and Zani Pass Trek [F101, F102], both from Uthool
+
+One caveat: the graph",No,Yes,No,Yes,no answer,"recall 1.00, precision 1.00",,,,,grounded,F1 F2 F8 F13 F16 F17 F23 F27 F30 F31 F37 F41 F44 F45 F51 F56 F59 F60 F66 F70 F73 F74 F80 F84 F87 F88 F94 F98 F101 F102 F108 F112,114,
+CQ11,inference (R4) + filtering,I have 8 days in July and no altitude experience: which treks suit me?,Borith Lake Hike; Ultar Meadows Trek,[LLM error] No answer text from recursive/flint-v1.0:free (finish_reason=length).,"Both treks fit your constraints: **Borith Lake Hike** and **Ultar Meadows Trek**.
+
+- **July is within both best-season windows:** Borith Lake Hike April–October [F5, F6]; Ultar Meadows Trek May–October [F17, F18].
+- **Both fit within 8 days:** Borith Lake Hike is typically 1 day [F4]; Ultar Meadows Trek is typically 2 days [F16].
+- **Both are inferred beginner-friendly** by rule R4 because they are Easy/Moderate and not HighAltitudeRisk: Borith Lake Hike [F7, F10]; Ultar Meadows Trek [F19, F22].
+- **Both are in open zones and traverse the Karakoram:** Borith Lake Hike [F8, F9]; Ultar Meadows Trek [F20, F21].
+- Maximum altitudes: Borith Lake Hike 2600 m [F3]; Ultar Meadows Trek 3270 m [F15].",No,Yes,No,Yes,no answer,"recall 1.00, precision 1.00",,,,,grounded,F3 F4 F5 F6 F7 F8 F9 F10 F15 F16 F17 F18 F19 F20 F21 F22,24,
+CQ12,"multi-hop + inference (property chain, defined class)",Which treks are Hunza treks?,Boesam Pir and Chapchingal Pass Trek; Shimshal Pass Trek; Batura Glacier Trek; Ultar Meadows Trek; Borith Lake Hike,"**Hunza treks:** Hunza Valley trek, Batura Glacier (Batura Base Camp) trek, Rakaposhi Base Camp trek, Miar Peak trek, Ultar Sar trek, and the Passu‑Hopper (Passu/Hopper) trek.  
+
+These routes are all situated in the Hunza district of Gilgit‑Baltistan, Pakistan, and showcase the region’s high peaks, glaciers, and distinctive villages.","The Hunza treks are:
+
+1. Batura Glacier Trek [F15]
+2. Boesam Pir and Chapchingal Pass Trek [F28]
+3. Borith Lake Hike [F43]
+4. Shimshal Pass Trek [F55]
+5. Ultar Meadows Trek [F68]
+
+All five are inferred members of the ""Hunza trek"" class via the OWL defined class on `startsInArea`, and the graph states that 5 treks are inferred members of 'Hunza trek'.",No,Yes,No,Yes,"recall 0.20, precision 0.50","recall 1.00, precision 1.00",Rakaposhi Base Camp Trek,,Boesam Pir and Chapchingal Pass Trek; Borith Lake Hike; Shimshal Pass Trek; Ultar Meadows Trek,,grounded,F15 F28 F43 F55 F68,68,
+CQ13,multi-hop via inverse property,Which peaks are near two or more treks?,Rakaposhi; Masherbrum; K2; Nanga Parbat; Gasherbrum I; Broad Peak; Gasherbrum II; Tirich Mir; Diran; Spantik (Golden Peak); Paiju Peak; Laila Peak; Mitre Peak,"**Peaks near two or more major treks:**
+
+1.  **Nanga Parbat (8,126 m)** – Fairy Meadows / Base Camp trek; Rupal Face trek; Mazeno Pass trek; Diamir Face trek.
+2.  **Rakaposhi (7,788 m)** – Rakaposhi Base Camp trek (Bagrot Valley); Diran Base Camp trek (same valley approach); Karakoram Highway viewpoints.
+3.  **Diran (7,266 m)** – Diran Base Camp trek; Rakaposhi Base Camp trek (shared Minapin/Tagafari approach).
+4.  **Masherbrum / K1 (7,821 m)** – Masherbrum Base Camp trek; Hushe Valley / Gondogoro La trek; Charakusa Valley trek.
+5.  **K6 (7,282 m) & K7 (6,934 m",[LLM error] No answer text from nvidia/nemotron-3.5-lightning:free (finish_reason=length).,No,No,No,No,"recall 0.31, precision 1.00",no answer,,,Broad Peak; Gasherbrum I; Gasherbrum II; K2; Laila Peak; Mitre Peak; Paiju Peak; Spantik (Golden Peak); Tirich Mir,,llm_error,,78,
