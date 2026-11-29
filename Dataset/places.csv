@@ -1,0 +1,35 @@
+id,label,type,located_in,note
+Pakistan,Pakistan,Country,,
+GilgitBaltistan,Gilgit-Baltistan,Region,Pakistan,
+KhyberPakhtunkhwa,Khyber Pakhtunkhwa,Region,Pakistan,
+Hunza,Hunza,District,GilgitBaltistan,Hunza and Nagar became separate districts; Gojal valley villages fall under Hunza
+Nagar,Nagar,District,GilgitBaltistan,
+Gilgit,Gilgit,District,GilgitBaltistan,
+Ghizer,Ghizer,District,GilgitBaltistan,
+Diamer,Diamer,District,GilgitBaltistan,
+Astore,Astore,District,GilgitBaltistan,
+Shigar,Shigar,District,GilgitBaltistan,
+Ghanche,Ghanche,District,GilgitBaltistan,
+Chitral,Chitral,District,KhyberPakhtunkhwa,
+Askole,Askole,Village,Shigar,Last village before Baltoro / Biafo glaciers
+Hushe,Hushe,Village,Ghanche,
+Hispar,Hispar,Village,Nagar,
+Tato,Tato,Village,Diamer,Road-head for Fairy Meadows
+Astore_Town,Astore,Village,Astore,
+Chillim,Chillim,Village,Astore,
+Minapin,Minapin,Village,Nagar,
+Hopar,Hopar,Village,Nagar,
+Karimabad,Karimabad,Village,Hunza,
+Gulmit,Gulmit,Village,Hunza,
+Shimshal,Shimshal,Village,Hunza,
+Passu,Passu,Village,Hunza,Iteration 2: added as end village of Batura Glacier Trek (T10)
+Naltar,Naltar,Village,Gilgit,
+Sassi,Sassi,Village,Gilgit,
+Darkot,Darkot,Village,Ghizer,
+Phander,Phander,Village,Ghizer,
+Uthool,Uthool,Village,Chitral,
+Shagrom,Shagrom,Village,Chitral,
+Madaklasht,Madaklasht,Village,Chitral,
+Ishkoman,Ishkoman,Village,Ghizer,
+SkarduDistrict,Skardu,District,GilgitBaltistan,Iteration 2: added for Deosai end point (T07)
+SkarduTown,Skardu,Village,SkarduDistrict,Iteration 2: end of the Ministry Deosai route (T07)

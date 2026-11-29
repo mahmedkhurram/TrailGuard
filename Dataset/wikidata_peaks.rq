@@ -1,0 +1,12 @@
+# STARTER QUERY for Wikidata enrichment (run at https://query.wikidata.org). Not yet run; planned for a later iteration.
+# Returns mountains in Pakistan with elevation and range so the team can fill wikidata_qid in peaks.csv
+# and cross-check elevations. Check property ids on Wikidata before relying on them.
+SELECT ?peak ?peakLabel ?elev ?rangeLabel WHERE {
+  ?peak wdt:P31/wdt:P279* wd:Q8502 ;          # instance of mountain
+        wdt:P17 wd:Q843 ;                      # country: Pakistan
+        wdt:P2044 ?elev .                      # elevation above sea level
+  OPTIONAL { ?peak wdt:P4552 ?range . }        # mountain range
+  FILTER(?elev > 5000)
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}
+ORDER BY DESC(?elev)

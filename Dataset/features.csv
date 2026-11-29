@@ -1,0 +1,23 @@
+id,label,type,elevation_m,range
+GondogoroLa,Gondogoro La,Pass,5585,Karakoram
+HisparLa,Hispar La,Pass,5151,Karakoram
+MazenoLa,Mazeno La,Pass,5399,Himalaya
+ShimshalPass,Shimshal Pass,Pass,4735,Karakoram
+BoesamPirPass,Boesam Pir Pass,Pass,4902,Karakoram
+NaltarPass,Naltar Pass,Pass,4600,Karakoram
+DarkotPass,Darkot Pass,Pass,4575,HinduKush
+DaintarPass,Daintar Pass,Pass,4500,Karakoram
+HayalPass,Hayal Pass,Pass,4700,Karakoram
+ZaniPass,Zani Pass,Pass,3840,HinduKush
+PhargamAn,Phargam An,Pass,4975,HinduKush
+DadaraliPass,Dadarali Pass,Pass,4890,HinduKush
+MasherbrumLaPass,Masherbrum La,Pass,5325,Karakoram
+NorthDiranCol,North Diran Col,Pass,5020,Karakoram
+RushLake,Rush Lake,Lake,4694,Karakoram
+BorithLake,Borith Lake,Lake,2600,Karakoram
+K2BaseCamp,K2 Base Camp,Campsite,5120,Karakoram
+BabuCamp,Babu Camp (Tirich Mir Base Camp),Campsite,4724,HinduKush
+BeyalCamp,Beyal Camp,Campsite,3700,Himalaya
+UltarMeadows,Ultar Meadows,Campsite,3270,Karakoram
+DeosaiPlains,Deosai Plains,Plateau,4114,Himalaya
+KarumberPass,Karumber Pass,Pass,4343,HinduKush

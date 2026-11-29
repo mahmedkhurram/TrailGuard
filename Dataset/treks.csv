@@ -1,0 +1,26 @@
+id,label,start_village,end_village,range,zone,max_altitude_m,highest_point,duration_days,season_start_month,season_end_month,difficulty,near_peaks,source_keys,fields_to_verify
+T01,K2 Base Camp Trek,Askole,Askole,Karakoram,Restricted,5120,K2BaseCamp,14,6,8,Hard,K2;BroadPeak;GasherbrumI;GasherbrumII;Masherbrum;Chogolisa;MuztaghTower;GreatTrangoTower;PaijuPeak;MitrePeak,S4;S5,zone;season
+T02,K2 Base Camp and Gondogoro La Trek,Askole,Hushe,Karakoram,Restricted,5585,GondogoroLa,16,6,8,Very Hard,K2;BroadPeak;GasherbrumI;GasherbrumII;Masherbrum;LailaPeak;MitrePeak;PaijuPeak,S4;S5;S6,zone;season
+T03,Snow Lake and Hispar La Trek,Askole,Hispar,Karakoram,Restricted,5151,HisparLa,13,6,9,Hard,BainthaBrakk;LatokI;DistaghilSar,S1;S5;S6,season;peaks
+T04,Masherbrum La Pass Trek,Hushe,Hushe,Karakoram,Restricted,5325,MasherbrumLaPass,22,6,9,Very Hard,Masherbrum;LailaPeak,S7,zone;days;season;peaks
+T05,Fairy Meadows and Nanga Parbat Base Camp Trek,Tato,Tato,Himalaya,Open,3700,BeyalCamp,3,5,10,Moderate,NangaParbat,S1;S5;S8,altitude;season
+T06,Around Nanga Parbat (Mazeno La) Trek,Astore_Town,Tato,Himalaya,Open,5399,MazenoLa,14,6,9,Very Hard,NangaParbat;RakhiotPeak,S1;S5,altitude;days;season;end_village
+T07,Deosai Plains Crossing,Chillim,SkarduTown,Himalaya,Open,4114,DeosaiPlains,5,6,9,Moderate,,S1,altitude;days;season
+T08,Rakaposhi Base Camp Trek,Minapin,Minapin,Karakoram,Open,4000,,4,5,10,Moderate,Rakaposhi;Diran,S1;S5,season
+T09,Rush Lake and Barpu Glacier Trek,Hopar,Hopar,Karakoram,Open,4694,RushLake,8,6,9,Hard,Spantik;Malubiting;RushPeak,S1,altitude;days;season;peaks
+T10,Batura Glacier Trek,Gulmit,Passu,Karakoram,Open,4733,,16,6,9,Hard,BaturaSar;PassuSar;Shispare,S1;S9,season;peaks
+T11,Shimshal Pass Trek,Shimshal,Shimshal,Karakoram,Open,4735,ShimshalPass,15,6,9,Hard,,S1;S3;S10,season
+T12,Boesam Pir and Chapchingal Pass Trek,Shimshal,,Karakoram,Restricted,4902,BoesamPirPass,12,6,9,Hard,,S1;S2,season;difficulty
+T13,Naltar Pass Trek,Naltar,,Karakoram,Open,4600,NaltarPass,11,6,9,Hard,Rakaposhi,S1;S2;S11,season;range
+T14,Daintar Pass Trek,Naltar,,Karakoram,Open,4500,DaintarPass,10,6,9,Hard,SnowDome,S1;S2;S9,altitude (3690/4500/5000 conflict);days;range
+T15,Hayal Pass Trek,Naltar,,Karakoram,Open,4700,HayalPass,10,6,9,Hard,,S2,zone;season;difficulty
+T16,Darkot Pass Trek,Darkot,,HinduKush,Restricted,4575,DarkotPass,9,6,9,Hard,,S1;S12,days;season
+T17,Haramosh La and Spantik Base Camp Trek,Sassi,,Karakoram,Open,4997,,18,6,9,Hard,Haramosh;Spantik,S1;S9,season;peaks
+T18,Tirich Mir Base Camp Trek,Uthool,Shagrom,HinduKush,Restricted,4724,BabuCamp,10,5,10,Hard,TirichMir;IstorONal;Noshaq,S1;S13;S14,altitude (4500-4724 across guides)
+T19,Zani Pass Trek,Uthool,Shagrom,HinduKush,Restricted,3840,ZaniPass,5,5,10,Moderate,TirichMir,S1;S13,days;season
+T20,Phargam An Trek,Madaklasht,,HinduKush,Open,4975,PhargamAn,12,6,9,Hard,,S1;S13,season;days
+T21,Dadarali Pass Trek,Phander,,HinduKush,Open,4890,DadaraliPass,11,6,9,Hard,,S1;S2,season
+T22,Borith Lake Hike,Gulmit,Gulmit,Karakoram,Open,2600,BorithLake,1,4,10,Easy,,S1,altitude;days;season;zone
+T23,Ultar Meadows Trek,Karimabad,Karimabad,Karakoram,Open,3270,UltarMeadows,2,5,10,Moderate,UltarSar;Rakaposhi;LadyFinger,S17,days;season;peaks;zone
+T24,North Diran Col Trek,Minapin,,Karakoram,Open,5020,NorthDiranCol,15,6,9,Hard,Diran;Rakaposhi,S7,start_village;zone;season;peaks
+T25,Karumber Pass Trek,Ishkoman,,HinduKush,Open,4343,KarumberPass,20,6,9,Hard,,S2;S9;S16,altitude (4343 vs 4600 across guides);days;zone;season;start_village

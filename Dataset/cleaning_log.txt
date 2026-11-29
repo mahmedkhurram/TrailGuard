@@ -1,0 +1,6 @@
+places.csv: 34 rows read, 34 after trimming whitespace and removing duplicate ids
+peaks.csv: 31 rows read, 31 after trimming whitespace and removing duplicate ids
+features.csv: 22 rows read, 22 after trimming whitespace and removing duplicate ids
+treks.csv: 25 rows read, 25 after trimming whitespace and removing duplicate ids
+validation passed: all foreign keys resolve; elevations, seasons, zones and difficulty values are in range; trek max altitude equals its highest point elevation wherever a highest point is given
+RDF written: 721 instance (A-Box) triples -> trailguard_data.ttl
