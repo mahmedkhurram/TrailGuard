@@ -1,0 +1,21 @@
+seed,head,relation,hidden_true_tail,rank_of_true_tail,top5_predicted_tails
+0,Around Nanga Parbat (Mazeno La) Trek,tg:passesNearPeak,Rakhiot Peak,1,Rakhiot Peak | Tirich Mir | Ultar Sar | Noshaq | Rakaposhi
+0,Rakaposhi Base Camp Trek,tg:passesNearPeak,Rakaposhi,1,Rakaposhi | Malubiting | Rush Peak | Bublimating (Lady Finger) | Spantik (Golden Peak)
+0,Rush Lake and Barpu Glacier Trek,tg:passesNearPeak,Spantik (Golden Peak),8,Diran | Rakaposhi | Passu Sar | Snow Dome | Distaghil Sar
+0,Around Nanga Parbat (Mazeno La) Trek,tg:passesNearPeak,Nanga Parbat,1,Nanga Parbat | Tirich Mir | Ultar Sar | Noshaq | Rakaposhi
+0,K2 Base Camp and Gondogoro La Trek,tg:passesNearPeak,Gasherbrum I,2,Muztagh Tower | Gasherbrum I | Great Trango Tower | Chogolisa | Baintha Brakk (The Ogre)
+0,K2 Base Camp and Gondogoro La Trek,tg:passesNearPeak,Laila Peak,2,Muztagh Tower | Laila Peak | Great Trango Tower | Chogolisa | Baintha Brakk (The Ogre)
+0,K2 Base Camp Trek,tg:passesNearPeak,K2,2,Laila Peak | K2 | Baintha Brakk (The Ogre) | Haramosh | Latok I
+0,K2 Base Camp Trek,tg:passesNearPeak,Gasherbrum II,1,Gasherbrum II | Laila Peak | Baintha Brakk (The Ogre) | Haramosh | Latok I
+0,Haramosh La and Spantik Base Camp Trek,tg:passesNearPeak,Haramosh,8,Snow Dome | Rakaposhi | Diran | Shispare | Passu Sar
+0,Dadarali Pass,tg:inRange,Hindu Kush,1,Hindu Kush | Karakoram | Himalaya (Western)
+0,Chogolisa,tg:inRange,Karakoram,1,Karakoram | Himalaya (Western) | Hindu Kush
+0,Batura Sar,tg:inRange,Karakoram,1,Karakoram | Himalaya (Western) | Hindu Kush
+0,Ultar Sar,tg:inRange,Karakoram,1,Karakoram | Himalaya (Western) | Hindu Kush
+0,Hayal Pass,tg:inRange,Karakoram,1,Karakoram | Hindu Kush | Himalaya (Western)
+0,Deosai Plains,tg:inRange,Himalaya (Western),1,Himalaya (Western) | Karakoram | Hindu Kush
+0,Latok I,tg:inRange,Karakoram,1,Karakoram | Himalaya (Western) | Hindu Kush
+0,Snow Dome,tg:inRange,Karakoram,1,Karakoram | Himalaya (Western) | Hindu Kush
+0,Rush Lake,tg:inRange,Karakoram,1,Karakoram | Hindu Kush | Himalaya (Western)
+0,Distaghil Sar,tg:inRange,Karakoram,1,Karakoram | Himalaya (Western) | Hindu Kush
+0,Rush Peak,tg:inRange,Karakoram,1,Karakoram | Himalaya (Western) | Hindu Kush

@@ -1,0 +1,15 @@
+{
+  "dim": 50,
+  "margin": 1.0,
+  "lr": 0.01,
+  "epochs": 400,
+  "negatives": 5,
+  "test_fraction": 0.2,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ]
+}
