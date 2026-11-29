@@ -1,0 +1,18 @@
+@prefix tg:   <http://trailguard.pk/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# OPTIONAL axiom file for Protege + HermiT/Pellet (OWL 2 DL datatype restrictions).
+# OWL 2 RL engines (GraphDB OWL2-RL, owlrl) do not evaluate numeric facets, so in GraphDB the same
+# rule is applied by SPARQL rule R1 in SPARQL_Queries/rules.ru. Import this file only in Protege.
+tg:HighAltitudeRisk owl:equivalentClass [ a owl:Class ;
+    owl:intersectionOf ( tg:Trek
+      [ a owl:Restriction ; owl:onProperty tg:maxAltitude ;
+        owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:integer ;
+            owl:withRestrictions ( [ xsd:minInclusive 3500 ] ) ] ] ) ] .
+tg:ExtremeAltitudeRisk owl:equivalentClass [ a owl:Class ;
+    owl:intersectionOf ( tg:Trek
+      [ a owl:Restriction ; owl:onProperty tg:maxAltitude ;
+        owl:someValuesFrom [ a rdfs:Datatype ; owl:onDatatype xsd:integer ;
+            owl:withRestrictions ( [ xsd:minInclusive 5500 ] ) ] ] ) ] .

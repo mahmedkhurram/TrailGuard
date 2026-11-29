@@ -1,0 +1,102 @@
+@prefix tg:   <http://trailguard.pk/ontology#> .
+@prefix tgd:  <http://trailguard.pk/resource/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+<http://trailguard.pk/ontology> a owl:Ontology ;
+    dct:title "TrailGuard-PK Ontology" ;
+    dct:description "T-Box for trek planning and altitude-safety advice in Gilgit-Baltistan and Chitral (Team krr-24, AI3001 Iterations 1-2)." ;
+    owl:versionInfo "1.1" .
+
+# =====================================================================
+# CLASSES (T-Box)
+# =====================================================================
+tg:MountainFeature a owl:Class ; rdfs:label "Mountain feature" ;
+    rdfs:comment "Any named natural feature a trek can pass, cross or end at." .
+tg:Peak     a owl:Class ; rdfs:subClassOf tg:MountainFeature ; rdfs:label "Peak" .
+tg:Pass     a owl:Class ; rdfs:subClassOf tg:MountainFeature ; rdfs:label "Pass" ; rdfs:comment "Pass, col or La." .
+tg:Lake     a owl:Class ; rdfs:subClassOf tg:MountainFeature ; rdfs:label "Lake" .
+tg:Campsite a owl:Class ; rdfs:subClassOf tg:MountainFeature ; rdfs:label "Campsite or base camp" .
+tg:Plateau  a owl:Class ; rdfs:subClassOf tg:MountainFeature ; rdfs:label "Plateau" .
+[] a owl:AllDisjointClasses ; owl:members ( tg:Peak tg:Pass tg:Lake tg:Campsite tg:Plateau ) .
+
+tg:MountainRange a owl:Class ; rdfs:label "Mountain range" .
+
+tg:Place a owl:Class ; rdfs:label "Place" ; rdfs:comment "Administrative or settlement place used for location reasoning." .
+tg:Village  a owl:Class ; rdfs:subClassOf tg:Place ; rdfs:label "Village" .
+tg:District a owl:Class ; rdfs:subClassOf tg:Place ; rdfs:label "District" .
+tg:Region   a owl:Class ; rdfs:subClassOf tg:Place ; rdfs:label "Region (province or territory)" .
+tg:Country  a owl:Class ; rdfs:subClassOf tg:Place ; rdfs:label "Country" .
+
+tg:Trek a owl:Class ; rdfs:label "Trek" ;
+    rdfs:comment "A named trekking route with a start village, a highest point, a permit zone and a difficulty." .
+tg:DifficultyLevel a owl:Class ; rdfs:label "Difficulty level" .
+tg:PermitZone      a owl:Class ; rdfs:label "Permit zone" ;
+    rdfs:comment "Open, Restricted or Closed zone as defined by the Ministry of Tourism, Pakistan." .
+
+# ---- Rule-derived / defined classes (reasoning-enabling) -------------
+tg:HighAltitudeRisk a owl:Class ; rdfs:subClassOf tg:Trek ; rdfs:label "High-altitude risk trek" ;
+    rdfs:comment "Trek whose maximum altitude is >= 3500 m (very-high-altitude band). Derived by rule R1, never stored." .
+tg:ExtremeAltitudeRisk a owl:Class ; rdfs:subClassOf tg:HighAltitudeRisk ; rdfs:label "Extreme-altitude risk trek" ;
+    rdfs:comment "Trek whose maximum altitude is >= 5500 m. Derived by rule R2." .
+tg:PermitRequiredTrek a owl:Class ; rdfs:subClassOf tg:Trek ; rdfs:label "Permit-required trek" ;
+    rdfs:comment "Trek located in a Restricted zone. Derived by rule R3." .
+tg:BeginnerFriendlyTrek a owl:Class ; rdfs:subClassOf tg:Trek ; rdfs:label "Beginner-friendly trek" ;
+    rdfs:comment "Not HighAltitudeRisk and graded Easy or Moderate. Derived by rule R4." .
+
+tg:HunzaTrek a owl:Class ; rdfs:label "Hunza trek" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( tg:Trek
+        [ a owl:Restriction ; owl:onProperty tg:startsInArea ; owl:hasValue tgd:Hunza ] ) ] .
+tg:GilgitBaltistanTrek a owl:Class ; rdfs:label "Gilgit-Baltistan trek" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( tg:Trek
+        [ a owl:Restriction ; owl:onProperty tg:startsInArea ; owl:hasValue tgd:GilgitBaltistan ] ) ] .
+tg:ChitralTrek a owl:Class ; rdfs:label "Chitral trek" ;
+    owl:equivalentClass [ a owl:Class ; owl:intersectionOf ( tg:Trek
+        [ a owl:Restriction ; owl:onProperty tg:startsInArea ; owl:hasValue tgd:Chitral ] ) ] .
+
+# =====================================================================
+# OBJECT PROPERTIES
+# =====================================================================
+tg:visitsVillage a owl:ObjectProperty ; rdfs:label "visits village" ; rdfs:domain tg:Trek ; rdfs:range tg:Village .
+tg:startsFrom a owl:ObjectProperty ; rdfs:subPropertyOf tg:visitsVillage ; rdfs:label "starts from" ;
+    rdfs:domain tg:Trek ; rdfs:range tg:Village ; owl:inverseOf tg:startingPointOf .
+tg:startingPointOf a owl:ObjectProperty ; rdfs:label "starting point of" ; rdfs:domain tg:Village ; rdfs:range tg:Trek .
+tg:endsAt a owl:ObjectProperty ; rdfs:subPropertyOf tg:visitsVillage ; rdfs:label "ends at" ; rdfs:domain tg:Trek ; rdfs:range tg:Village .
+
+tg:locatedIn a owl:ObjectProperty , owl:TransitiveProperty ; rdfs:label "located in" ;
+    rdfs:comment "Village -> District -> Region -> Country; transitive so Village locatedIn Region is inferred." ;
+    rdfs:domain tg:Place ; rdfs:range tg:Place .
+tg:startsInArea a owl:ObjectProperty ; rdfs:label "starts in area" ; rdfs:domain tg:Trek ; rdfs:range tg:Place ;
+    owl:propertyChainAxiom ( tg:startsFrom tg:locatedIn ) .
+
+tg:hasHighestPoint a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "has highest point" ;
+    rdfs:domain tg:Trek ; rdfs:range tg:MountainFeature .
+tg:passesNearPeak a owl:ObjectProperty ; rdfs:label "passes near peak" ; rdfs:domain tg:Trek ; rdfs:range tg:Peak ;
+    owl:inverseOf tg:peakNearTrek ;
+    rdfs:comment "Peak is on the route or prominently in view from the route, per operator or guide descriptions." .
+tg:peakNearTrek a owl:ObjectProperty ; rdfs:label "peak near trek" ; rdfs:domain tg:Peak ; rdfs:range tg:Trek .
+tg:traversesRange a owl:ObjectProperty ; rdfs:label "traverses range" ; rdfs:domain tg:Trek ; rdfs:range tg:MountainRange .
+tg:inRange a owl:ObjectProperty ; rdfs:label "in range" ; rdfs:domain tg:MountainFeature ; rdfs:range tg:MountainRange .
+tg:hasDifficulty a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "has difficulty" ;
+    rdfs:domain tg:Trek ; rdfs:range tg:DifficultyLevel .
+tg:inPermitZone a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "in permit zone" ;
+    rdfs:domain tg:Trek ; rdfs:range tg:PermitZone .
+
+# =====================================================================
+# DATATYPE PROPERTIES
+# =====================================================================
+tg:maxAltitude a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "maximum altitude (m)" ; rdfs:domain tg:Trek ; rdfs:range xsd:integer .
+tg:durationDays a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "typical duration (days)" ; rdfs:domain tg:Trek ; rdfs:range xsd:integer .
+tg:seasonStartMonth a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "best season start month (1-12)" ; rdfs:domain tg:Trek ; rdfs:range xsd:integer .
+tg:seasonEndMonth a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "best season end month (1-12)" ; rdfs:domain tg:Trek ; rdfs:range xsd:integer .
+tg:elevation a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:label "elevation (m)" ; rdfs:domain tg:MountainFeature ; rdfs:range xsd:integer .
+tg:difficultyRank a owl:DatatypeProperty ; rdfs:label "difficulty rank" ; rdfs:domain tg:DifficultyLevel ; rdfs:range xsd:integer .
+tg:requiresPermit a owl:DatatypeProperty ; rdfs:label "requires permit" ; rdfs:domain tg:Trek ; rdfs:range xsd:boolean .
+tg:requiresAcclimatization a owl:DatatypeProperty ; rdfs:label "requires acclimatization" ; rdfs:domain tg:Trek ; rdfs:range xsd:boolean .
+tg:sourceKeys a owl:DatatypeProperty ; rdfs:label "source keys" ; rdfs:domain tg:Trek ; rdfs:range xsd:string ;
+    rdfs:comment "Keys into Dataset/sources.csv." .
+tg:fieldsToVerify a owl:DatatypeProperty ; rdfs:label "fields to verify" ; rdfs:domain tg:Trek ; rdfs:range xsd:string ;
+    rdfs:comment "Provenance flag: attributes estimated or conflicting across guides." .
