@@ -1,0 +1,7 @@
+# Q14 (CQ14) AGGREGATION + MULTI-HOP: for every trek, the highest peak it passes and how many peaks above 7,000 m it passes
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?trek (MAX(?e) AS ?highestPeakM) (SUM(IF(?e > 7000, 1, 0)) AS ?peaksAbove7000)
+WHERE { ?t rdfs:label ?trek ; tg:passesNearPeak ?p . ?p tg:elevation ?e . }
+GROUP BY ?trek
+ORDER BY DESC(?highestPeakM)

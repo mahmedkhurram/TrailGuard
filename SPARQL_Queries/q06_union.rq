@@ -1,0 +1,11 @@
+# Q06 (CQ6) UNION: treks whose highest point is either a named pass OR a base camp / camp
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?trek ?highPoint ?kind
+WHERE {
+  ?t a tg:Trek ; rdfs:label ?trek ; tg:hasHighestPoint ?h . ?h rdfs:label ?highPoint .
+  { ?h a tg:Pass . BIND("pass crossing" AS ?kind) }
+  UNION
+  { ?h a tg:Campsite . BIND("base camp / camp" AS ?kind) }
+}
+ORDER BY ?kind ?trek

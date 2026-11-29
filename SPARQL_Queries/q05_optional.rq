@@ -1,0 +1,10 @@
+# Q05 (CQ5) OPTIONAL: every trek with its end village and highest named feature (not every trek has them)
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?trek ?endVillage ?highestPoint
+WHERE {
+  ?t a tg:Trek ; rdfs:label ?trek .
+  OPTIONAL { ?t tg:endsAt ?e . ?e rdfs:label ?endVillage }
+  OPTIONAL { ?t tg:hasHighestPoint ?h . ?h rdfs:label ?highestPoint }
+}
+ORDER BY ?trek

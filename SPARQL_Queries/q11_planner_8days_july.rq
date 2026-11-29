@@ -1,0 +1,12 @@
+# Q11 (CQ11) APP QUERY: "8 days in July, no altitude experience" -> beginner-friendly treks (rule R4) that fit the window and season
+# Evidence columns show exactly which stored facts and rules justify each result.
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?trek ?days ?maxAlt ?difficulty ?seasonStart ?seasonEnd
+WHERE {
+  ?t a tg:BeginnerFriendlyTrek ; rdfs:label ?trek ; tg:durationDays ?days ; tg:maxAltitude ?maxAlt ;
+     tg:hasDifficulty ?d ; tg:seasonStartMonth ?seasonStart ; tg:seasonEndMonth ?seasonEnd .
+  ?d rdfs:label ?difficulty .
+  FILTER(?days <= 8 && ?seasonStart <= 7 && ?seasonEnd >= 7)
+}
+ORDER BY ?maxAlt

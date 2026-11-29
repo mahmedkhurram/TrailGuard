@@ -1,0 +1,13 @@
+# Q10 (CQ10) MULTI-HOP + INFERENCE-DEPENDENT: permit-required treks (rule R3) grouped by the district they start in
+# trek -> startsFrom -> village -> locatedIn -> district. The inner ORDER BY keeps the GROUP_CONCAT list in a fixed order.
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?district (COUNT(?t) AS ?permitTreks) (GROUP_CONCAT(?trek; separator=" | ") AS ?treks)
+WHERE {
+  SELECT ?district ?t ?trek WHERE {
+    ?t a tg:PermitRequiredTrek ; rdfs:label ?trek ; tg:startsFrom ?v .
+    ?v tg:locatedIn ?d . ?d a tg:District ; rdfs:label ?district .
+  } ORDER BY ?trek
+}
+GROUP BY ?district
+ORDER BY DESC(?permitTreks) ?district

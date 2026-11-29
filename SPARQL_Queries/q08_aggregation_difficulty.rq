@@ -1,0 +1,10 @@
+# Q08 (CQ8) AGGREGATION: average maximum altitude and average duration per difficulty level
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?difficulty (COUNT(?t) AS ?treks) (ROUND(AVG(?a)) AS ?avgMaxAlt) (ROUND(AVG(?days)) AS ?avgDays)
+WHERE {
+  ?t a tg:Trek ; tg:hasDifficulty ?d ; tg:maxAltitude ?a ; tg:durationDays ?days .
+  ?d rdfs:label ?difficulty ; tg:difficultyRank ?rank .
+}
+GROUP BY ?difficulty ?rank
+ORDER BY ?rank

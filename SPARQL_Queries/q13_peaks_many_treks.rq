@@ -1,0 +1,8 @@
+# Q13 (CQ13) INVERSE PROPERTY: which peaks are near the most treks? (peakNearTrek is the inverse of passesNearPeak, never stored)
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?peak ?elev (COUNT(?t) AS ?treks)
+WHERE { ?p tg:peakNearTrek ?t ; rdfs:label ?peak ; tg:elevation ?elev . }
+GROUP BY ?peak ?elev
+HAVING (COUNT(?t) >= 2)
+ORDER BY DESC(?treks) DESC(?elev)

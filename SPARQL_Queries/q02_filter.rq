@@ -1,0 +1,11 @@
+# Q02 (CQ2) FILTER: restricted-zone treks that stay below 4500 m and last at most 12 days
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX tgd:  <http://trailguard.pk/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?trek ?maxAlt ?days
+WHERE {
+  ?t a tg:Trek ; rdfs:label ?trek ; tg:inPermitZone tgd:RestrictedZone ;
+     tg:maxAltitude ?maxAlt ; tg:durationDays ?days .
+  FILTER(?maxAlt < 4500 && ?days <= 12)
+}
+ORDER BY ?maxAlt

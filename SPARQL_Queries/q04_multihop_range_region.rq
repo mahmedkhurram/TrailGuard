@@ -1,0 +1,13 @@
+# Q04 (CQ4) MULTI-HOP + PROPERTY PATH: treks that start in Khyber Pakhtunkhwa, pass a peak, and the range of that peak
+# (locatedIn+ is a transitive property path: village -> district -> region; works even without OWL reasoning)
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX tgd:  <http://trailguard.pk/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?trek ?village ?district ?peak ?peakElev ?range
+WHERE {
+  ?t rdfs:label ?trek ; tg:startsFrom ?v ; tg:passesNearPeak ?p .
+  ?v rdfs:label ?village ; tg:locatedIn ?d . ?d a tg:District ; rdfs:label ?district .
+  ?v tg:locatedIn+ tgd:KhyberPakhtunkhwa .
+  ?p rdfs:label ?peak ; tg:elevation ?peakElev ; tg:inRange ?r . ?r rdfs:label ?range .
+}
+ORDER BY ?trek DESC(?peakElev)

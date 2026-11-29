@@ -1,0 +1,9 @@
+# Q01 (CQ1) Basic graph pattern: all treks with their start village, highest point altitude and difficulty
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?trek ?village ?maxAlt ?difficulty
+WHERE {
+  ?t a tg:Trek ; rdfs:label ?trek ; tg:startsFrom ?v ; tg:maxAltitude ?maxAlt ; tg:hasDifficulty ?d .
+  ?v rdfs:label ?village . ?d rdfs:label ?difficulty .
+}
+ORDER BY DESC(?maxAlt)

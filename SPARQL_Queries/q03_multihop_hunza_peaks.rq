@@ -1,0 +1,13 @@
+# Q03 (CQ3) MULTI-HOP: treks starting from a village in Hunza district that pass a peak above 6,000 m
+# trek -> startsFrom -> village -> locatedIn -> Hunza  AND  trek -> passesNearPeak -> peak -> elevation > 6000
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX tgd:  <http://trailguard.pk/resource/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?trek ?village ?peak ?peakElev
+WHERE {
+  ?t a tg:Trek ; rdfs:label ?trek ; tg:startsFrom ?v ; tg:passesNearPeak ?p .
+  ?v tg:locatedIn tgd:Hunza ; rdfs:label ?village .
+  ?p rdfs:label ?peak ; tg:elevation ?peakElev .
+  FILTER(?peakElev > 6000)
+}
+ORDER BY ?trek DESC(?peakElev)

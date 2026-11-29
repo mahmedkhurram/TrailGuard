@@ -1,0 +1,9 @@
+# Q07 (CQ7) AGGREGATION: which mountain range has the most treks, and their average maximum altitude?
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?range (COUNT(?t) AS ?treks) (ROUND(AVG(?a)) AS ?avgMaxAlt) (MAX(?a) AS ?highest)
+WHERE {
+  ?t a tg:Trek ; tg:traversesRange ?r ; tg:maxAltitude ?a . ?r rdfs:label ?range .
+}
+GROUP BY ?range
+ORDER BY DESC(?treks)

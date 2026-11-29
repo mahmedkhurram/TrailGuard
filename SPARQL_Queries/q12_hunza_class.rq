@@ -1,0 +1,7 @@
+# Q12 (CQ12) INFERENCE-DEPENDENT: HunzaTrek is a DEFINED CLASS (Trek AND startsInArea hasValue Hunza).
+# startsInArea comes from the property chain startsFrom o locatedIn; locatedIn is transitive.
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?trek ?maxAlt
+WHERE { ?t a tg:HunzaTrek ; rdfs:label ?trek ; tg:maxAltitude ?maxAlt . }
+ORDER BY DESC(?maxAlt)

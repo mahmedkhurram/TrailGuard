@@ -1,0 +1,9 @@
+# Q09 (CQ9) INFERENCE-DEPENDENT: treks classified HighAltitudeRisk (derived by rule R1, not stored) that require acclimatization
+PREFIX tg:   <http://trailguard.pk/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?trek ?maxAlt ?extreme
+WHERE {
+  ?t a tg:HighAltitudeRisk ; rdfs:label ?trek ; tg:maxAltitude ?maxAlt ; tg:requiresAcclimatization true .
+  BIND(EXISTS { ?t a tg:ExtremeAltitudeRisk } AS ?extreme)
+}
+ORDER BY DESC(?maxAlt)
